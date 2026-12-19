@@ -44,8 +44,10 @@ advisories published since); and the packages, each kept as the run's artifact:
 - **.deb** built on Ubuntu 24.04, then installed with apt in a clean Ubuntu 24.04 container
   and run.
 - **.rpm** built and installed on Fedora.
-- **Flatpak** (GNOME 49 runtime) built with flatpak-builder, as a bundle (not yet
-  installed and run anywhere).
+- **Flatpak** (GNOME 51 runtime) built with flatpak-builder, as a bundle. At a `v*` tag,
+  CI also turns the bundle into rustytsc's own signed Flatpak repository and publishes it
+  on GitHub Pages (`scripts/flatpak-repo.sh`, the `gh-pages` branch); its signing key is
+  the secret `FLATPAK_GPG_KEY`, made once with `scripts/flatpak-key.sh`.
 
 All three ship the vendored FreeRDP privately (`/usr/lib/rustytsc`, `/app/lib/rustytsc` in
 the Flatpak), beside a distribution's own FreeRDP, never instead of it. To build them

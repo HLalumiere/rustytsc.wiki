@@ -5,10 +5,25 @@ The [releases](https://github.com/HLalumiere/rustytsc/releases) (betas until 1.0
 ```sh
 sudo apt install ./rustytsc_VERSION_amd64.deb          # Ubuntu 24.04
 sudo dnf install ./rustytsc-VERSION-1.fc45.x86_64.rpm  # Fedora 45
-flatpak install --user ./rustytsc-VERSION-x86_64.flatpak  # any desktop with Flatpak and Flathub
 ```
 
-Then start **rustytsc Remote Desktop** from your desktop's menu, or `rustytsc` in a terminal (`flatpak run io.github.hlalumiere.rustytsc` for the Flatpak). The .deb is built for Ubuntu 24.04 and the .rpm for Fedora 45: other releases may lack the library versions they were built against. On Fedora, H.264 needs FFmpeg with its decoder (RPM Fusion's `ffmpeg-libs`); Fedora's own `ffmpeg-free` has none. The Flatpak hasn't been run on a desktop yet.
+Then start **rustytsc Remote Desktop** from your desktop's menu, or `rustytsc` in a terminal. The .deb is built for Ubuntu 24.04 and the .rpm for Fedora 45: other releases may lack the library versions they were built against. On Fedora, H.264 needs FFmpeg with its decoder (RPM Fusion's `ffmpeg-libs`); Fedora's own `ffmpeg-free` has none.
+
+## Flatpak
+
+On any desktop with Flatpak, install rustytsc from its own Flatpak repository:
+
+```sh
+flatpak install --user https://hlalumiere.github.io/rustytsc/rustytsc.flatpakref
+```
+
+This adds the repository as `rustytsc`, so `flatpak update` brings each new release, and adds Flathub too if you don't have it, for the GNOME runtime rustytsc runs on. The repository is signed, and its key comes with the `.flatpakref`. Start rustytsc from your desktop's menu, or with `flatpak run io.github.hlalumiere.rustytsc`.
+
+Each release also has the Flatpak as a single file, `rustytsc-VERSION-x86_64.flatpak`, for a computer without internet access to the repository: `flatpak install --user ./rustytsc-VERSION-x86_64.flatpak`. A file installed so doesn't get updates.
+
+rustytsc isn't on Flathub.
+
+The Flatpak has been installed and started on WSL, but not yet run on a Linux desktop.
 
 ## From source
 

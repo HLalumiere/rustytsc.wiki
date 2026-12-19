@@ -2,9 +2,9 @@ Where rustytsc stands, and what is left to do.
 
 ## Status
 
-Early development, version **0.86.0** (about 86 % of the whole project by the 2026-12-18 count). **M0 to M3 are done; M4 (redirection), M5 (enterprise) and M6 (the app: P1 to P6 done) are in progress.** The minor version is the share done, recounted and tagged at each finished milestone (see [Versions](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)).
+Early development, version **0.86.3** (about 86 % of the whole project by the 2026-12-18 count). **M0 to M3 are done; M4 (redirection), M5 (enterprise) and M6 (the app: P1 to P6 done) are in progress.** The minor version is the share done, recounted and tagged at each finished milestone (see [Versions](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)).
 - **Today:** you can connect to a Windows host in a window or fullscreen, on one or several monitors, with GPU rendering and H.264 video, keyboard, mouse and cursors. Sound, the microphone, the clipboard (text, HTML, RTF, images and files), drives, printers, cameras and USB devices are redirected. Remote programs can run in windows of their own (RemoteApp). `rustytsc` is the app: mstsc's dialog with every setting, an encrypted connections directory, and a connection manager whose connections open in tabs or in windows of their own.
-- **Still needed:** a few pieces of the app, publishing on Flathub, smart cards, the RD Gateway and enterprise sign-in; some features are built but still need a check on a Linux desktop without WSL (see below).
+- **Still needed:** a few pieces of the app, smart cards, the RD Gateway and enterprise sign-in; some features are built but still need a check on a Linux desktop without WSL (see below).
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -34,7 +34,7 @@ Details: [docs/PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PL
 - **Sign-in:** Kerberos KDC proxy, smart card logon and Entra ID (AAD).
 - **RemoteApp:** transparency for layered popups, such as Windows 11's Snap Layouts bar.
 - **The app:** relative mouse in a tab. Tabs and windows of the app get their picture through a GPU read-back; handing it over on the GPU instead (dmabuf) needs bare metal (WSLg's GPU driver takes no dmabuf). See docs/PLAN.md, "The app".
-- **Releases:** the packages are attached to each [release](https://github.com/HLalumiere/rustytsc/releases) and built by CI on every push (see [[Development]]); not yet on Flathub.
+- **Releases:** the packages are attached to each [release](https://github.com/HLalumiere/rustytsc/releases) and built by CI on every push (see [[Development]]). The Flatpak also comes from rustytsc's own Flatpak repository, which `flatpak update` keeps current (see [[Installing]]); it isn't on Flathub.
 
 ## Not possible on Linux
 - Placing RemoteApp windows at exact screen positions: Wayland compositors decide where windows go.
