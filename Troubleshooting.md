@@ -26,6 +26,8 @@ When a connection fails, the "Remote Desktop Connection" error dialog says why. 
 ## Known problems
 
 - **No H.264 video on Fedora:** Fedora's `ffmpeg-free` has no H.264 decoder. Install RPM Fusion's `ffmpeg-libs`.
+- **Sound comes before the picture in a video:** Windows doesn't line up sound and video played on the remote desktop. Raise **Sound delay** (Local Resources, advanced; `--audio-delay`), about 50 ms at a time, until they match.
+- **Sound cuts in and out in a VMware VM with HD Audio:** the emulated card needs interrupt-driven playback. Add a WirePlumber rule with `api.alsa.disable-tsched = true` for the VM's card (see [docs/STATUS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/STATUS.md), "VMware's HD Audio card").
 - **Sound drifts behind the picture on WSL:** turn off `systemd-timesyncd` (`sudo systemctl disable --now systemd-timesyncd`). See [[Redirection]].
 - **USB devices don't show on the remote:**
   - your user needs write access to the device (a udev rule);

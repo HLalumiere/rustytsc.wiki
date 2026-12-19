@@ -72,7 +72,8 @@ mstsc's `/shadow`, `/control` and `/noConsentPrompt` aren't available. mstsc fir
 |---|---|
 | `--fullscreen` | Start fullscreen (as `/f`) |
 | `--tcp-only` | Decline the server's reliable UDP tunnel and keep everything on TCP |
-| `--audio-latency=MS` | Remote audio buffer target, 20 to 1000 ms (default 150): larger rides out a jittery network, smaller lowers the delay |
+| `--audio-latency=MS` | The most remote audio held back, 20 to 1000 ms (default 150): the buffer starts there and adapts below it to the network |
+| `--audio-delay=MS` | Hold remote sound at least this long after it arrives, 0 to 1000 ms (default 0), to line it up with video that comes later |
 | `--audio-backend=native\|freerdp` | Play remote audio through our player (default) or FreeRDP's own PulseAudio backend (to compare) |
 | `--renderer=gpu\|shm` | Draw with the GPU (default) or on the CPU (FreeRDP's own drawing) |
 | `--decoder=auto\|cuda\|vaapi\|software` | The H.264 decoder (default `auto`: the first of NVDEC, VA-API and software that works) |

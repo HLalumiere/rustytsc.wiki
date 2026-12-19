@@ -37,7 +37,7 @@ milestones:
 - **Graphics and display:** Wayland, wayland-protocols, libxkbcommon, Mesa (EGL, GLES), libdrm,
   libva (VA-API)
 - **Video and audio:** FFmpeg (libavcodec and libavutil, also used directly by `crates/media` for H.264 decoding; libswscale, libswresample), Opus,
-  PulseAudio (libpulse-simple, also used directly by `crates/audio` for playback), PipeWire, ALSA
+  PulseAudio (libpulse-simple, also used directly by `crates/audio` for playback), PipeWire (libpipewire, loaded by `crates/audio` for playback where it runs), ALSA
 - **Security:** OpenSSL, MIT Kerberos, pcsc-lite (smart cards), libfido2 and libcbor
 - **Devices:** libusb, CUPS, FUSE 3 (clipboard file copy), libv4l
 - **Drawing:** Cairo and Pango (connection bar and statistics overlay)

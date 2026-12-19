@@ -11,13 +11,15 @@ From a file rustytsc didn't save, every kind of sharing on this page stays off u
 - "Play on remote computer": it plays on the remote computer's own speakers.
 - "Do not play": there is no sound.
 
-The next three settings are *(advanced)*, and apply only when the sound plays on this computer.
+The next four settings are *(advanced)*, and apply only when the sound plays on this computer.
 
 **Audio quality** is "Adjust to the connection" by default: better sound on a fast connection, lighter on a slow one. "High" always gives the best sound, and uses more bandwidth. "Medium" is in between.
 
-**Audio buffer** is how far behind the sound plays, so that short network breaks don't cut it. It is 150 ms by default, and can be from 20 to 1000 ms. Lower keeps the sound more in step with the picture. Raise it if the sound crackles or drops out.
+**Audio buffer** is the most sound held back, so that short network breaks don't cut it. It is 150 ms by default, and can be from 20 to 1000 ms. The session starts there, then holds only as much as the connection needs: on a steady network it comes down to about 40 ms within a few seconds, and catches up without changing the pitch. A break in the sound makes it hold more again. Raise it if the sound still crackles or drops out.
 
-**Audio output** chooses the program that plays the sound. "rustytsc's player", the default, plays it itself and keeps it in step with the picture. "FreeRDP's PulseAudio output" is FreeRDP's own player: try it if the sound misbehaves.
+**Sound delay** holds the sound back at least this long after it arrives, from 0 (the default) to 1000 ms. Windows doesn't keep the sound in step with video played on the remote desktop, and sends it sooner than the pictures. If people's lips move after you hear them, raise this until the two match.
+
+**Audio output** chooses the program that plays the sound. "rustytsc's player", the default, plays it itself, through PipeWire directly where it runs (the least delay) or else through PulseAudio. "FreeRDP's PulseAudio output" is FreeRDP's own player: try it if the sound misbehaves.
 
 ## The microphone
 
@@ -142,6 +144,7 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 | Playback device *(advanced)* | `audiooutputdevice:s:TEXT` |  | Empty |
 | Recording device *(advanced)* | `audioinputdevice:s:TEXT` |  | Empty |
 | Audio buffer *(advanced)* | `rustytsc audio latency:i:N` | `--audio-latency` | 150 ms |
+| Sound delay *(advanced)* | `rustytsc audio delay:i:N` | `--audio-delay` | 0 ms |
 | Audio output *(advanced)* | `rustytsc audio backend:s:TEXT` | `--audio-backend` | "rustytsc's player" |
 | Apply Windows key combinations | `keyboardhook:i:N` |  | "Only when using the full screen" |
 | No Ctrl+Alt+Del before signing in *(advanced)* | `disable ctrl+alt+del:i:1` |  | On |
