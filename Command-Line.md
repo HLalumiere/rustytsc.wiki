@@ -82,7 +82,7 @@ mstsc's `/shadow`, `/control` and `/noConsentPrompt` aren't available. mstsc fir
 |---|---|
 | `--title=TEXT` | The window title, instead of "host - Remote Desktop Connection" |
 | `--app=PROGRAM`, `--app-args=TEXT` | Start this program as a RemoteApp (a path such as `notepad`, or `\|\|alias` for a published one) instead of the desktop (see [[RemoteApp]]) |
-| `--stats` | Open the statistics overlay (Ctrl+Alt+F12) as soon as the session connects |
+| `--stats` | Open the statistics overlay (Ctrl+Alt+Shift+F12) as soon as the session connects |
 
 ## Diagnostics
 | Switch | What it does |

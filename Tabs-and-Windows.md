@@ -27,7 +27,7 @@ A session can move between a tab and a window at any time, without reconnecting.
   - **"Full screen (Ctrl+Alt+Enter)"**: the session's own full screen, with its connection bar. Leaving it comes back to the tab;
   - **"Previous remote monitor (Ctrl+Alt+PgUp)"** and **"Next remote monitor (Ctrl+Alt+PgDn)"**, with several remote monitors;
   - **"Send Ctrl+Alt+Del"**;
-  - **Statistics** (the bars icon, Ctrl+Alt+F12): the statistics overlay.
+  - **Statistics** (the bars icon, Ctrl+Alt+Shift+F12): the statistics overlay.
 - **A tab's ✕** disconnects its session.
 
 **Closing the manager with tabs open** asks "Close the Connection Manager?":
@@ -46,7 +46,7 @@ If the app itself goes away (it crashed, or was killed), its sessions go on in w
 - **The menu (☰, "Session menu"):**
   - **"Move to Tab"**: into the manager, which opens if needed;
   - **"Full Screen"** (Ctrl+Alt+Enter): the session's own full screen, with its connection bar. Leaving it comes back to the window;
-  - **"Statistics"** (Ctrl+Alt+F12);
+  - **"Statistics"** (Ctrl+Alt+Shift+F12);
   - **"Resize the Remote Desktop"**, **"Smart Sizing"**, **"Smart Sizing, Keep Aspect Ratio"**;
   - **"Next Monitor"** (Ctrl+Alt+PgDn) and **"Previous Monitor"** (Ctrl+Alt+PgUp), with several remote monitors: the window shows one remote monitor at a time, and takes its size;
   - **"Send Ctrl+Alt+Del"**;

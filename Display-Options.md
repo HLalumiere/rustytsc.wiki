@@ -46,7 +46,7 @@ These apply in full screen only.
 
 **Pin the connection bar** keeps the bar shown. Off, it slides away and comes back when the pointer reaches the top of the screen.
 
-**Show statistics on connect** *(advanced)* opens the statistics overlay as soon as the session connects: frame rate, bandwidth, codec and more. Ctrl+Alt+F12 shows and hides it at any time.
+**Show statistics on connect** *(advanced)* opens the statistics overlay as soon as the session connects: frame rate, bandwidth, codec and more. Ctrl+Alt+Shift+F12 shows and hides it at any time.
 
 ## Kept from mstsc, no effect here
 
