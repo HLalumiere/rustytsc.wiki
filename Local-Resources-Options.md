@@ -13,7 +13,7 @@ From a file rustytsc didn't save, every kind of sharing on this page stays off u
 
 The next four settings are *(advanced)*, and apply only when the sound plays on this computer.
 
-**Audio quality** is "Adjust to the connection" by default: better sound on a fast connection, lighter on a slow one. "High" always gives the best sound, and uses more bandwidth. "Medium" is in between.
+**Audio quality** is "Adjust to the connection" by default: better sound on a fast connection, lighter on a slow one. "High" always gives the best sound, and uses more bandwidth. "Medium" is in between. The remote computer picks the format from this setting; on a fast network Windows sends AAC at 44.1 kHz stereo, 96 kbit/s, in each mode. The session's log says which format it sends.
 
 **Audio buffer** is the most sound held back, so that short network breaks don't cut it. It is 150 ms by default, and can be from 20 to 1000 ms. The session starts there, then holds only as much as the connection needs: on a steady network it comes down to about 40 ms within a few seconds, and catches up without changing the pitch. A break in the sound makes it hold more again. Raise it if the sound still crackles or drops out.
 
