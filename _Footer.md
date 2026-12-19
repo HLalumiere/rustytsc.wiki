@@ -1,0 +1,1 @@
+[rustytsc](https://github.com/HLalumiere/rustytsc) · [Releases](https://github.com/HLalumiere/rustytsc/releases) · [Report a bug](https://github.com/HLalumiere/rustytsc/issues/new/choose) · [Discussions](https://github.com/HLalumiere/rustytsc/discussions) · Corrections to this wiki are welcome.

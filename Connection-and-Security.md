@@ -1,0 +1,17 @@
+Sign-in, certificates, untrusted and signed `.rdp` files, saved credentials and the network.
+
+- **Sign-in:** NLA/CredSSP with NTLM, and Kerberos when connecting by host name. TLS is always used.
+- **Certificates:** checked with a trust store you answer once or always; `/public` saves nothing.
+- **Untrusted `.rdp` files** ask before connecting, as mstsc does (a dialog from `rustytsc`; in the terminal when `rustytsc-session` runs alone):
+  - a summary shows where the file connects and what it asks for;
+  - its redirections stay off unless you allow them, by number in the prompt or with `--allow`;
+  - nothing connects without a yes (a session run alone with no terminal to ask on doesn't connect);
+  - after a yes it offers mstsc's "don't ask me again for connections to this computer": the next file for the same computer (and gateway) that asks for no more is connected with the same answer, without the question (kept in `~/.config/rustytsc/consent`; not with `/public`);
+  - `--trust-file` applies a file you wrote yourself, and `--connect-untrusted` skips the question for scripts (the file stays restricted).
+- **Signed `.rdp` files** (`rdpsign.exe`) are checked as mstsc checks them: the summary names the publisher when the signature holds and the certificate chains to an authority this machine trusts, and says so when it doesn't. A file changed after signing, or with a secure setting outside its signature, is refused (`--trust-file` overrides). Redirections still need `--allow`, as mstsc still asks.
+- **Reliable UDP transport** (MS-RDPEUDP, through FreeRDP's client, still marked experimental there): when the server offers it, the graphics, audio and other dynamic channels move to a UDP tunnel next to the TCP connection, as with mstsc. Not through a gateway or proxy; lossy UDP isn't implemented. `--tcp-only` keeps everything on TCP. On a fast LAN it matches TCP; Wi-Fi isn't tested yet.
+- **Auto-reconnect**, as mstsc: when the connection drops (a network break, or a broken UDP tunnel), the session tries again on its own, first at once, then every 3 s, up to 20 times (`autoreconnection enabled`, `autoreconnect max retries`). A notice over the desktop shows the attempt; closing the window stops it. Input typed while it is away isn't replayed.
+- **Admin and credential modes:** `/admin`, `/restrictedAdmin` and `/remoteGuard`.
+- **Passwords** are asked in the launcher's credentials dialog (or the terminal, when `rustytsc-session` runs alone), which names the computer or gateway they go to, and wiped from memory after use.
+- **Saved credentials**, as mstsc's "Remember me": after you type them, it offers to keep them in the desktop keyring (GNOME Keyring, KWallet, KeePassXC: any Secret Service, through libsecret), one account per computer or gateway, saved only once the sign-in works. Next time it signs in with them without asking (a locked keyring asks for its own password first, as on WSL after Linux restarts); if they are rejected, it asks. `/prompt` asks anyway, `/public` never reads or saves them, and `--forget` removes them. Without a keyring it just doesn't offer.
+- **Security audit (2026-12-02)** of all of our code, FreeRDP's UDP path and the Rust dependencies (`cargo audit`: no vulnerabilities): findings and what stays open are in [docs/archive/STATUS-REVIEWS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/archive/STATUS-REVIEWS.md#full-security-audit-2026-12-02).

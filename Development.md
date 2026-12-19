@@ -1,0 +1,57 @@
+Building rustytsc, testing it, and how CI makes the packages. [CONTRIBUTING.md](https://github.com/HLalumiere/rustytsc/blob/main/CONTRIBUTING.md) says what helps a change go in.
+
+## Building
+
+Ubuntu 24.04 (WSL2 or bare metal):
+
+```sh
+git submodule update --init --depth 1   # vendor/FreeRDP, pinned to 3.33.1
+bash scripts/setup-wsl.sh               # build deps + Rust
+bash scripts/cargo.sh test --workspace  # cargo with the target dir on the Linux filesystem
+bash scripts/cargo.sh run -p rustytsc   # the app from source (-- --manager for the manager)
+bash scripts/freerdp-features.sh        # show which FreeRDP features/channels were built
+bash scripts/test-server.sh             # end to end with no Windows host: FreeRDP's Sample server and a session in a tab's mode
+bash tests/live/run.sh                  # live test suite against a real host (docs/LIVE-TESTS.md)
+```
+The first build compiles FreeRDP from `vendor/FreeRDP`, which takes several minutes. To
+use the distribution's FreeRDP 3 instead (tested with Ubuntu 24.04's 3.32.2, from
+`sudo apt install freerdp3-dev libwinpr3-dev`):
+
+```sh
+bash scripts/cargo.sh run -p rustytsc-session --features system -- myhost.rdp
+bash scripts/cargo.sh test --workspace --features freerdp-sys/system
+```
+
+Distribution builds may leave out optional channels; Ubuntu's has no camera (rdpecam) or
+WebAuthn (rdpewa) redirection.
+
+## Live tests
+
+`bash tests/live/run.sh` runs 126 cases in 71 groups, one connection each and named after what they test ([docs/LIVE-TEST-GROUPS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/LIVE-TEST-GROUPS.md) lists them in run order). 45 of them test only our side and run against FreeRDP's Sample server on this machine, which the runner builds and starts itself (no host or account; it types the answers to the session's terminal questions). Cases that need you show in a panel inside the session window, with Done and verdict buttons; 47 are judged automatically from the log. It skips, with the reason, what the machine can't do, and commits the results without host or account details.
+
+## CI and packages
+
+GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs on every push
+and pull request: the build, the unit tests and clippy; `cargo audit` (also weekly, for
+advisories published since); and the packages, each kept as the run's artifact:
+
+- **.deb** built on Ubuntu 24.04, then installed with apt in a clean Ubuntu 24.04 container
+  and run.
+- **.rpm** built and installed on Fedora.
+- **Flatpak** (GNOME 49 runtime) built with flatpak-builder, as a bundle (not yet
+  installed and run anywhere).
+
+All three ship the vendored FreeRDP privately (`/usr/lib/rustytsc`, `/app/lib/rustytsc` in
+the Flatpak), beside a distribution's own FreeRDP, never instead of it. To build them
+yourself:
+
+```sh
+cargo install --locked --features cli cargo-about
+bash scripts/notices.sh            # dist/THIRD-PARTY-NOTICES.md: every crate's license, and FreeRDP's
+bash scripts/package.sh --deb      # dist/rustytsc_VERSION_ARCH.deb, on the Debian or Ubuntu release it is for
+bash scripts/package.sh --rpm      # dist/rustytsc-VERSION-1.ARCH.rpm, on Fedora (rpm-build)
+```
+
+The Flatpak's manifest, [packaging/io.github.hlalumiere.rustytsc.yml](https://github.com/HLalumiere/rustytsc/blob/main/packaging/io.github.hlalumiere.rustytsc.yml),
+says how to build it. A new version also needs its `<release>` line in
+`data/io.github.hlalumiere.rustytsc.metainfo.xml` (`package.sh` checks).
