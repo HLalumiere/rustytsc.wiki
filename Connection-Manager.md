@@ -34,6 +34,8 @@ The directory is created by the first connection or import.
 
 With no directory yet, "No connections yet" offers "New Connection", "Import Files…" and "Import a Folder…".
 
+When the directory is there but couldn't be opened (its password prompt was cancelled, or the keyring lost its key), "Directory not open" offers "Open…" to try again. "+", Import and "Directory Defaults…" open it first, too.
+
 ## Adding and organizing
 
 - **"+"** › "New Connection" or "New Group". They go into the selected group (or the selected connection's group), else at the top. A new connection opens straight in the editor.
