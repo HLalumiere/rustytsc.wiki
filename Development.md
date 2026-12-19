@@ -29,6 +29,12 @@ WebAuthn (rdpewa) redirection.
 
 `bash tests/live/run.sh` runs 126 cases in 71 groups, one connection each and named after what they test ([docs/LIVE-TEST-GROUPS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/LIVE-TEST-GROUPS.md) lists them in run order). 45 of them test only our side and run against FreeRDP's Sample server on this machine, which the runner builds and starts itself (no host or account; it types the answers to the session's terminal questions). Cases that need you show in a panel inside the session window, with Done and verdict buttons; 47 are judged automatically from the log. It skips, with the reason, what the machine can't do, and commits the results without host or account details.
 
+## The connection option pages
+
+The [[Connection Options|Connection-Options]] pages are written by hand, for people. Their facts come from the settings catalog (`crates/rdpfile/src/catalog.rs`, with `tips.rs` for what each choice does and the risks):
+- `bash scripts/wiki-options.sh WIKI_DIR` rewrites each page's reference table, between its `<!-- generated -->` markers, and the whole of [[Unsupported Options|Unsupported-Options]]. Run it on a clone of the wiki whenever the catalog changes, and at each docs pass.
+- `bash scripts/wiki-options.sh --raw OUT_DIR` writes everything the catalog says about each setting, page by page: the material for writing or checking a page. Don't publish it.
+
 ## CI and packages
 
 GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs on every push

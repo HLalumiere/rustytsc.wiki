@@ -23,6 +23,13 @@ The settings are on eleven pages, listed down the side:
 - mstsc's own: General, Display, Local Resources, Experience and Advanced;
 - then RD Gateway, RemoteApp, Security, Network, Graphics and Diagnostics.
 
+[[Connection Options|Connection-Options]] describes every setting, page by page.
+
+<p>
+  <img src="https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/dialog-search.png" width="49%" alt="Search all settings: every audio setting, each with its page and section">
+  <img src="https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/dialog-drives.png" width="49%" alt="The Drives picker: All drives, Drives I connect later, Add Folder">
+</p>
+
 **Finding a setting:**
 - **"Search all settings"** looks through every setting, advanced ones included: its name, its help, its `.rdp` key, its switch and its choices. Every word you type must match. Each result says where the setting lives ("Page › Section").
 - **"Show advanced settings"** shows the less common settings. Pages with none left to show are hidden.

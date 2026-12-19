@@ -1,6 +1,8 @@
 The app's own settings: ☰ › "Preferences…", in the connection dialog and in the manager. Changes apply at once. They are kept in `~/.config/rustytsc/app.toml`.
 
-The settings of each connection are elsewhere: in the [[connection dialog|Connection-Dialog]], or in the [[connection manager|Connection-Manager]] for saved connections.
+The settings of each connection are elsewhere: in the [[connection dialog|Connection-Dialog]], or in the [[connection manager|Connection-Manager]] for saved connections. [[Connection Options|Connection-Options]] describes them.
+
+![Preferences, over the connection manager](https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/preferences.png)
 
 ## Starting
 

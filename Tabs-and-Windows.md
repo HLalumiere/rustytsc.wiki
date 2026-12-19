@@ -39,6 +39,8 @@ If the app itself goes away (it crashed, or was killed), its sessions go on in w
 
 ## Session windows
 
+![A session window with its menu open](https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/session-menu.png)
+
 - A session window has your desktop's title bar, with minimize, maximize and close. Its title is "Name - rustytsc", or "Name (monitor 2 of 3) - rustytsc".
 - It opens at the connection's size (`/w` and `/h`, or the Display page's), else 1280×800, and never larger than 90% of the screen.
 - **The menu (☰, "Session menu"):**

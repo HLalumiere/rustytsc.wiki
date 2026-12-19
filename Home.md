@@ -23,7 +23,8 @@ Each connection runs in a `rustytsc-session` process of its own.
 
 ## Connections
 - **[[Connection and Security|Connection-and-Security]]:** sign-in, certificates, untrusted files, saved credentials.
-- **[[RDP Files|RDP-Files]]:** the `.rdp` format and every setting rustytsc knows.
+- **[[Connection Options|Connection-Options]]:** every setting of a connection, page by page as in the dialog.
+- **[[RDP Files|RDP-Files]]:** the `.rdp` format and how rustytsc reads it.
 - **[[Command Line|Command-Line]]:** every switch of both programs.
 
 ## Help

@@ -21,6 +21,8 @@ The directory is created by the first connection or import.
 
 ## The window
 
+![The manager with a connection chosen: its computer, account and settings, with Connect and Edit](https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/manager-details.png)
+
 **On the left, the tree:**
 - groups and connections, with each connection's computer;
 - a green dot ("Connected") while a connection has a session;
