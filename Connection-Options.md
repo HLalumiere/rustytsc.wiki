@@ -13,17 +13,17 @@ These pages follow the dialog's pages, in its order. Each page describes its set
 
 | Page | What it covers |
 |---|---|
-| [[General Options|General-Options]] | The computer and your account, other ways to reach the computer, the console session, and a program to start instead of the desktop. |
-| [[Display Options|Display-Options]] | Full screen or a window, monitors, resizing and scaling, colours, and the connection bar. |
-| [[Local Resources Options|Local-Resources-Options]] | Sound, the keyboard, and what the remote computer may use from yours: printers, the clipboard, drives, smart cards, cameras, USB devices and more. |
-| [[Experience Options|Experience-Options]] | Speed and visual effects, caching and compression, and reconnecting after the connection drops. |
-| [[Advanced Options|Advanced-Options]] | What to do when the remote computer's identity can't be checked, and Kerberos sign-in. |
-| [[RD Gateway Options|RD-Gateway-Options]] | Reaching the computer through an RD Gateway, signing in to it, and how it is reached. |
-| [[RemoteApp Options|RemoteApp-Options]] | Running one remote program in its own window instead of the whole desktop. |
-| [[Security Options|Security-Options]] | How you sign in, and which security protocols and TLS versions are allowed. |
-| [[Network Options|Network-Options]] | UDP or TCP only, timeouts, noticing a lost connection, a proxy, and the name the remote computer sees for yours. |
-| [[Graphics Options|Graphics-Options]] | How the picture is drawn and decoded, and which picture formats are accepted. For tuning and troubleshooting. |
-| [[Diagnostics Options|Diagnostics-Options]] | Extra detail in the log, for reporting a problem. |
+| [General](General-Options) | The computer and your account, other ways to reach the computer, the console session, and a program to start instead of the desktop. |
+| [Display](Display-Options) | Full screen or a window, monitors, resizing and scaling, colours, and the connection bar. |
+| [Local Resources](Local-Resources-Options) | Sound, the keyboard, and what the remote computer may use from yours: printers, the clipboard, drives, smart cards, cameras, USB devices and more. |
+| [Experience](Experience-Options) | Speed and visual effects, caching and compression, and reconnecting after the connection drops. |
+| [Advanced](Advanced-Options) | What to do when the remote computer's identity can't be checked, and Kerberos sign-in. |
+| [RD Gateway](RD-Gateway-Options) | Reaching the computer through an RD Gateway, signing in to it, and how it is reached. |
+| [RemoteApp](RemoteApp-Options) | Running one remote program in its own window instead of the whole desktop. |
+| [Security](Security-Options) | How you sign in, and which security protocols and TLS versions are allowed. |
+| [Network](Network-Options) | UDP or TCP only, timeouts, noticing a lost connection, a proxy, and the name the remote computer sees for yours. |
+| [Graphics](Graphics-Options) | How the picture is drawn and decoded, and which picture formats are accepted. For tuning and troubleshooting. |
+| [Diagnostics](Diagnostics-Options) | Extra detail in the log, for reporting a problem. |
 
 ## The reference tables
 
