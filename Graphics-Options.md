@@ -50,7 +50,7 @@ These are greyed out while the graphics pipeline is off, except "Pause drawing w
 
 **Frames in flight** is how many screen updates the remote computer may send before this computer has shown them. The default is 2. A lower number keeps the picture more up to date on a slow computer. 0 means no limit.
 
-**Pause drawing while minimized** tells the remote computer to stop sending the picture while the window is minimized. This saves bandwidth. It is on by default.
+**Pause drawing while minimized** tells the remote computer to stop sending the picture while it isn't on screen: the window is minimized or hidden, or its tab isn't shown. This saves bandwidth. It is on by default. When it is off, or the remote computer doesn't support it, rustytsc still slows it down to about two pictures a second until the picture is on screen again.
 
 ## Reference
 
