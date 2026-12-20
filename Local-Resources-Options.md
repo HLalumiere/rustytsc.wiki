@@ -58,6 +58,8 @@ The rest of these are *(advanced)*, and almost everyone can leave them as they a
 
 **Clipboard** is on by default. You can then copy on one computer and paste on the other, in both directions: text, pictures and files. Off, each computer keeps its own clipboard.
 
+In the Flatpak, files copied on the remote computer are copied here before they paste, so a large one takes a moment: a notification pops up while it copies. File managers read the clipboard as soon as you switch to them, so the copy often starts before you paste.
+
 > ⚠ With the clipboard shared, programs on the remote computer can read whatever you copy here, passwords included. They can also put text and files on your clipboard.
 
 **Never redirect the clipboard (old key)** *(advanced)* comes from older connection files. On, the clipboard is never shared, whatever "Clipboard" says. It is off by default.

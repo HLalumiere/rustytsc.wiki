@@ -23,7 +23,7 @@ Each release also has the Flatpak as a single file, `rustytsc-VERSION-x86_64.fla
 
 rustytsc isn't on Flathub.
 
-The Flatpak has been installed and started on WSL, but not yet run on a Linux desktop.
+The Flatpak has been installed and run on WSL and on GNOME 51 (Ubuntu 26.04): the dialog, and a session connected to a Windows host. In it, files copied on the remote are copied before they paste (see [[Redirection]]).
 
 ## From source
 
