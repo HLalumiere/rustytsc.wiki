@@ -12,6 +12,7 @@ bash scripts/cargo.sh run -p rustytsc   # the app from source (-- --manager for 
 bash scripts/freerdp-features.sh        # show which FreeRDP features/channels were built
 bash scripts/test-server.sh             # end to end with no Windows host: FreeRDP's Sample server and a session in a tab's mode
 bash tests/live/run.sh                  # live test suite against a real host (docs/LIVE-TESTS.md)
+bash scripts/live-smoke.sh              # the live cases that need no one, on a headless desktop
 ```
 The first build compiles FreeRDP from `vendor/FreeRDP`, which takes several minutes. To
 use the distribution's FreeRDP 3 instead (tested with Ubuntu 24.04's 3.32.2, from
@@ -27,7 +28,9 @@ WebAuthn (rdpewa) redirection.
 
 ## Live tests
 
-`bash tests/live/run.sh` runs 126 cases in 71 groups, one connection each and named after what they test ([docs/LIVE-TEST-GROUPS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/LIVE-TEST-GROUPS.md) lists them in run order). 45 of them test only our side and run against FreeRDP's Sample server on this machine, which the runner builds and starts itself (no host or account; it types the answers to the session's terminal questions). Cases that need you show in a panel inside the session window, with Done and verdict buttons; 47 are judged automatically from the log. It skips, with the reason, what the machine can't do, and commits the results without host or account details.
+`bash tests/live/run.sh` runs 131 cases in 77 groups, one connection each and named after what they test ([docs/LIVE-TEST-GROUPS.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/LIVE-TEST-GROUPS.md) lists them in run order). 53 of them test only our side and run against FreeRDP's Sample server on this machine, which the runner builds and starts itself (no host or account; it types the answers to the session's terminal questions). Cases that need you show in a panel inside the session window, with Done and verdict buttons; 51 are judged automatically from the log. It skips, with the reason, what the machine can't do, and commits the results without host or account details.
+
+`bash scripts/live-smoke.sh` runs the 34 automatic cases that need no remote computer and no hands, with no one there (`livetest run --unattended`): on a desktop of their own (`tests/smoke/headless-env.sh`: a headless sway, a private D-Bus bus, throwaway settings folders, an unlocked throwaway keyring, and PipeWire where it's installed). It asks nothing and exits 1 if a case fails. The other smoke tests, `scripts/tabs-smoke.sh` and `scripts/prefs-smoke.sh`, drive the app's tabs and preferences with fake sessions; [docs/SMOKE-PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/SMOKE-PLAN.md) is the plan for turning more live cases into smoke tests.
 
 ## The connection option pages
 
@@ -38,7 +41,7 @@ The [[Connection Options|Connection-Options]] pages are written by hand, for peo
 ## CI and packages
 
 GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs on every push
-and pull request: the build, the unit tests and clippy; `cargo audit` (also weekly, for
+and pull request: the build, the unit tests and clippy; the smoke tests on a headless desktop (the test server end to end, the tabs, the preferences and the unattended live cases); `cargo audit` (also weekly, for
 advisories published since); and the packages, each kept as the run's artifact:
 
 - **.deb** built on Ubuntu 24.04, then installed with apt in a clean Ubuntu 24.04 container
