@@ -25,6 +25,19 @@ rustytsc isn't on Flathub.
 
 The Flatpak has been installed and run on WSL and on GNOME 51 (Ubuntu 26.04): the dialog, and a session connected to a Windows host. In it, files copied on the remote are copied before they paste (see [[Redirection]]).
 
+### What the sandbox leaves open
+
+Two of the Flatpak's permissions are wide on purpose, so don't count on the sandbox to keep a compromised session out of them:
+
+- **Your home folder, read and write**, so you can share any folder in it with the remote computer as a drive (also `/media`, `/run/media` and `/mnt`). To narrow it, for example to Downloads only:
+
+  ```sh
+  flatpak override --user --nofilesystem=home --filesystem=xdg-download io.github.hlalumiere.rustytsc
+  ```
+
+  Folders outside what is left can't be shared after that. `flatpak override --user --reset io.github.hlalumiere.rustytsc` puts the defaults back.
+- **The Secret Service** (`org.freedesktop.secrets`), where rustytsc keeps saved passwords and the directory's key. The Secret Service has no limit per app: rustytsc can read every item in your unlocked keyring, not only its own. With it removed (`--no-talk-name=org.freedesktop.secrets`), rustytsc can't use your keyring at all.
+
 ## From source
 
 See [[Development]]: `bash scripts/cargo.sh run -p rustytsc` builds and runs the app from a checkout.
