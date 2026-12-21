@@ -64,7 +64,7 @@ The settings are on eleven pages, listed down the side:
   - The manager then opens on it.
   - Settings from a file rustytsc didn't save keep their protections there: the connection gets accounts of its own and never signs in with the directory's saved accounts.
 - **"Trust These Settings…"** (only for settings from a file rustytsc didn't save, or a `Default.rdp` written by something else): stops Connect asking about them.
-  - When the dialog opens such settings, a notice says why Connect asks and points here.
+  - When the dialog opens such settings, a banner under the title says why Connect asks; its **Trust…** button does the same as this menu item. It goes once the settings are trusted.
   - It always asks first, "Trust these settings?", saying what the settings ask for access to. "Trust and Allow" keeps that access on; "Trust Without Access" turns it off; "Cancel" changes nothing.
   - The answer is kept with the file (in `saved-files`) and holds when it is opened again.
   - Saved to the directory afterwards, the settings still get accounts of their own.
