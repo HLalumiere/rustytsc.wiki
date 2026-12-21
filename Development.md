@@ -80,3 +80,25 @@ bash scripts/package.sh --rpm      # dist/rustytsc-VERSION-1.ARCH.rpm, on Fedora
 The Flatpak's manifest, [packaging/io.github.hlalumiere.rustytsc.yml](https://github.com/HLalumiere/rustytsc/blob/main/packaging/io.github.hlalumiere.rustytsc.yml),
 says how to build it. A new version also needs its `<release>` line in
 `data/io.github.hlalumiere.rustytsc.metainfo.xml` (`package.sh` checks).
+
+## Versions and releases
+
+Since 1.0.0 (2026-12-21, the first release) versions follow
+[semantic versioning](https://semver.org): a merge that fixes or tidies raises the patch
+number (1.0.1), one that adds a feature the minor number (1.1.0), and one that breaks a
+command-line option, a setting or a file format the major number (2.0.0). Each merge
+into main sets the version in `Cargo.toml` and adds its `<release>` line to the
+metainfo; [docs/PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)
+has the rule.
+
+A release is an annotated `vX.Y.Z` tag on a main commit whose CI run passed:
+
+```sh
+git tag -a --cleanup=verbatim v1.0.1 -F notes.txt   # first line the title, then a blank line, then the notes
+git push origin v1.0.1
+```
+
+`--cleanup=verbatim` keeps the notes' `## ` headings, which git would otherwise drop as
+comments. The tag's CI run builds and checks everything again, then publishes the GitHub
+release with the packages (its notes are the tag's message less the title) and updates
+the Flatpak repository. It stops if the tag doesn't match `Cargo.toml`'s version.
