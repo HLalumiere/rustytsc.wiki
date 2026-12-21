@@ -16,6 +16,10 @@ Open it with "Connections…" in the [[connection dialog|Connection-Dialog]], or
   - **"Reload":** show the other version;
   - **"Keep Mine":** save this one, and the other becomes the newest backup;
   - **"Save a Copy…":** write this one to a copy beside it, and show the other.
+- **Password changed on disk:** if the other rustytsc changed the directory's password, the question is "The directory's password changed meanwhile", with only "Reload" and "Save a Copy…" ("Keep Mine" would bring the old password back).
+  - With a keyring, the copy opens only with your desktop keyring, not with the old password. ☰ › "Import…" or `rustytsc --import` brings it back without asking for a password.
+  - Without a keyring, or if the keyring can't give its key ("The keyring can't open a copy"), the copy opens with the password the directory had before.
+- **A backup it can't read** (one left by `sudo rustytsc`, say) is left as it is, with a warning in the log; saving goes on.
 
 The directory is created by the first connection or import.
 
@@ -65,8 +69,9 @@ Settings are inherited down the groups: a group's settings apply to everything i
   - a connection has "Save" and "Connect", which saves first, then connects in a window of its own.
 - **Passwords:**
   - "Password (asked when connecting if empty)" keeps the account's password in the directory;
-  - once one is saved, the row reads "Password (saved; type to replace)", and "Forget" removes it;
-  - changing the user name to another account starts it without a password.
+  - once one is saved, the row reads "Password (saved; type to replace)", and "Forget" removes it: the password is then asked when connecting, not taken from a group's saved account;
+  - changing the user name to another account starts it without a password;
+  - to use a group's saved account again, type that account's user name.
 - **☰ › "Directory Defaults…"** edits the settings every connection starts from, at the top of the tree.
 
 ## Connecting

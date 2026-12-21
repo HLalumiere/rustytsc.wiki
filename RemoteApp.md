@@ -12,3 +12,4 @@ Tested live on WSLg and on GNOME 51 with Notepad.
 - On a screen scaled to 200 %, the windows show sharp, at the size of local ones.
 - The remote desktop covers all your screens, as with mstsc, unless `/w` and `/h` are given.
 - Closing the last window logs the remote session off after 2 s, so nothing stays running on the server.
+- A program that hides its last window instead (to the notification area, which rustytsc doesn't show) would leave the session with no window. After 2 s rustytsc disconnects it, without logging off, and a notification says "The remote program went to the background". Connect again to get back to it, if the remote computer keeps disconnected sessions.
