@@ -20,4 +20,4 @@ Keyboard, mouse and cursors, and the shortcuts rustytsc keeps for itself.
 
 They work in tabs and the app's windows too, except Ctrl+Alt+M. The app's windows and the tab bar also have buttons for full screen, statistics, monitors and Ctrl+Alt+Del.
 
-Statistics takes Shift too: on a Linux desktop, Ctrl+Alt+F1 to F12 switch to a text console (it was Ctrl+Alt+F12 before 0.86.5).
+Statistics takes Shift too: on a Linux desktop, Ctrl+Alt+F1 to F12 switch to a text console, so Statistics is Ctrl+Alt+Shift+F12.
