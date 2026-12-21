@@ -1,6 +1,6 @@
 ## Packages
 
-The [releases](https://github.com/HLalumiere/rustytsc/releases) (betas until 1.0) have packages for x86-64, built and checked by CI:
+The [releases](https://github.com/HLalumiere/rustytsc/releases) have packages for x86-64, built and checked by CI:
 
 ```sh
 sudo apt install ./rustytsc_VERSION_amd64.deb          # Ubuntu 24.04
