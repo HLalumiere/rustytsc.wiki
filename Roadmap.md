@@ -30,7 +30,7 @@ Details: [docs/PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PL
 - **RD Gateway:** HTTP, WebSocket and RPC, with its own credentials. The `/g:` switch exists but isn't tested yet.
 - **Sign-in:** Kerberos KDC proxy, smart card logon and Entra ID (AAD).
 - **The app:** relative mouse in a tab. Tabs and windows of the app get their picture through a GPU read-back; handing it over on the GPU instead (dmabuf) needs bare metal (WSLg's GPU driver takes no dmabuf). See docs/PLAN.md, "The app".
-- **Releases:** the packages are attached to each [release](https://github.com/HLalumiere/rustytsc/releases) and built by CI on every push (see [[Development]]). The Flatpak also comes from rustytsc's own Flatpak repository, which `flatpak update` keeps current (see [[Installing]]); it isn't on Flathub.
+- **Releases:** the packages are attached to each [release](https://github.com/HLalumiere/rustytsc/releases) and built by CI on every merge to main (see [[Development]]). The Flatpak also comes from rustytsc's own Flatpak repository, which `flatpak update` keeps current (see [[Installing]]); it isn't on Flathub.
 
 ## After 1.0
 - **VNC, then SPICE:** connections to VNC servers and to virtual machines (libvirt, Proxmox), with the same dialog, manager, tabs and full screen as RDP; only the protocols' own features differ. See [docs/PROTOCOLS-PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PROTOCOLS-PLAN.md).

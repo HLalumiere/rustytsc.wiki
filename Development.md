@@ -54,8 +54,8 @@ The [[Connection Options|Connection-Options]] pages are written by hand, for peo
 
 ## CI and packages
 
-GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs on every push
-and pull request: the build, the unit tests and clippy; the smoke tests on a headless desktop (the test server end to end, the tabs, the preferences, the session's window, the app's dialogs and manager, the shortcuts, input, several monitors, signing in, the clipboard, remote sound, the display and the pointer, drives and location, the graphics pipeline, classic drawing, and sound, the clipboard and drives after a reconnect, on our own test server, files from elsewhere and the keyring's prompt, and the unattended live cases); `cargo audit` (also weekly, for
+GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs when main
+changes (a merge) and for a release tag; on another branch, start it by hand from the Actions tab (Run workflow). It runs the build, the unit tests and clippy; the smoke tests on a headless desktop (the test server end to end, the tabs, the preferences, the session's window, the app's dialogs and manager, the shortcuts, input, several monitors, signing in, the clipboard, remote sound, the display and the pointer, drives and location, the graphics pipeline, classic drawing, and sound, the clipboard and drives after a reconnect, on our own test server, files from elsewhere and the keyring's prompt, and the unattended live cases); `cargo audit` (also weekly, for
 advisories published since); and the packages, each kept as the run's artifact:
 
 - **.deb** built on Ubuntu 24.04, then installed with apt in a clean Ubuntu 24.04 container
