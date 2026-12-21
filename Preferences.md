@@ -60,3 +60,5 @@ Everything rustytsc keeps for you:
 | `~/.local/share/rustytsc/connections.rtd` | The connections directory (encrypted), and its backups `.1` to `.5` |
 | `~/.local/state/rustytsc/logs` | One log per session, the newest 30 |
 | The desktop keyring | Saved credentials, and the directory's key |
+
+`~/.config`, `~/.local/share` and `~/.local/state` stand for `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME` and `$XDG_STATE_HOME` when those are set. The Flatpak sets them, so there the files are under `~/.var/app/io.github.hlalumiere.rustytsc/`: the settings in `config/rustytsc/`, for example.
