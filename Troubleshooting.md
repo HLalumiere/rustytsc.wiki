@@ -15,7 +15,8 @@ When a connection fails, the "Remote Desktop Connection" error dialog says why. 
   - `cursor`: pointer shapes;
   - `stats`: performance figures;
   - `window` and `frames`: windows and drawing;
-  - `host`: tabs and the app's windows.
+  - `host`: tabs and the app's windows;
+  - `vnc`: a VNC connection's sign-in, encryption and sizes.
 
   [[Command Line|Command-Line]], "Diagnostics", says what each one logs.
 - **FreeRDP's own log:** `--log-level=debug`, or a filter such as `--log-filter=com.freerdp.channels.drdynvc.client:DEBUG`.

@@ -20,6 +20,7 @@
 **Connections**
 - [[Connection and Security|Connection-and-Security]]
 - [[RDP Files|RDP-Files]]
+- [[VNC Connections|VNC-Connections]]
 - [[Command Line|Command-Line]]
 
 **Connection options**

@@ -33,7 +33,7 @@ Details: [docs/PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PL
 - **Releases:** the packages are attached to each [release](https://github.com/HLalumiere/rustytsc/releases) and built by CI on every merge to main (see [[Development]]). The Flatpak also comes from rustytsc's own Flatpak repository, which `flatpak update` keeps current (see [[Installing]]); it isn't on Flathub.
 
 ## After 1.0
-- **VNC, then SPICE:** connections to VNC servers and to virtual machines (libvirt, Proxmox), with the same dialog, manager, tabs and full screen as RDP; only the protocols' own features differ. See [docs/PROTOCOLS-PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PROTOCOLS-PLAN.md).
+- **VNC, then SPICE:** connections to VNC servers and to virtual machines (libvirt, Proxmox), with the same dialog, manager, tabs and full screen as RDP; only the protocols' own features differ. Since 1.1.0 a VNC connection works from the command line or a file ([[VNC Connections|VNC-Connections]]); its settings in the dialog and the manager come next, SPICE after. See [docs/PROTOCOLS-PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PROTOCOLS-PLAN.md).
 
 ## Not possible on Linux
 - Placing RemoteApp windows at exact screen positions: Wayland compositors decide where windows go.
