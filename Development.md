@@ -98,7 +98,7 @@ into main sets the version in `Cargo.toml` and adds its `<release>` line to the
 metainfo; [docs/PLAN.md](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)
 has the rule.
 
-A release is an annotated `vX.Y.Z` tag on a main commit whose CI run passed:
+A release is an annotated `vX.Y.Z` tag on a main commit whose CI and CodeQL runs passed:
 
 ```sh
 git tag -a --cleanup=verbatim v1.0.1 -F notes.txt   # first line the title, then a blank line, then the notes
@@ -109,7 +109,8 @@ git push origin v1.0.1
 comments. The tag builds and tests nothing again: CI publishes the packages of main's
 run on the same commit as the GitHub release (its notes are the tag's message less the
 title) and updates the Flatpak repository. It stops, saying why, if that run didn't pass,
-if its packages are gone (GitHub keeps them 90 days; run it again), or if the tag doesn't
-match `Cargo.toml`'s version. `scripts/release-run.sh v1.0.1` shows which run a tag would
+if its packages are gone (GitHub keeps them 90 days; run it again), if CodeQL's run on main
+didn't pass on the commit or main has an open CodeQL alert of high or critical severity,
+or if the tag doesn't match `Cargo.toml`'s version. `scripts/release-run.sh v1.0.1` shows which run a tag would
 publish. If publishing itself failed, start CI by hand from the Actions tab (Run
 workflow, on main) with the tag in **release_tag**.
