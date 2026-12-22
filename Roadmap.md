@@ -2,7 +2,7 @@ Where rustytsc stands, and what is left to do.
 
 ## Status
 
-Version **1.0.0**, the first release (2026-12-21). **M0 to M3 are done; M4 (redirection), M5 (enterprise) and M6 (the app: P1 to P6 done) go on in later versions.** Versions follow semantic versioning: fixes raise the patch number, new features the minor one (see [Versions](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)).
+The latest release is **1.0.2**; the first, 1.0.0, came out 2026-12-21. **M0 to M3 are done; M4 (redirection), M5 (enterprise) and M6 (the app: P1 to P6 done) go on in later versions.** Versions follow semantic versioning: fixes raise the patch number, new features the minor one (see [Versions](https://github.com/HLalumiere/rustytsc/blob/main/docs/PLAN.md#versions)).
 - **Today:** you can connect to a Windows host in a window or fullscreen, on one or several monitors, with GPU rendering and H.264 video, keyboard, mouse and cursors. Sound, the microphone, the clipboard (text, HTML, RTF, images and files), drives, printers, cameras and USB devices are redirected. Remote programs can run in windows of their own (RemoteApp). `rustytsc` is the app: mstsc's dialog with every setting, an encrypted connections directory, and a connection manager whose connections open in tabs or in windows of their own.
 - **Still needed:** a few pieces of the app, smart cards, the RD Gateway and enterprise sign-in; some features are built but still need a check on a Linux desktop without WSL (see below).
 

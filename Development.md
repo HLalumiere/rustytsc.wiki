@@ -56,7 +56,7 @@ The [[Connection Options|Connection-Options]] pages are written by hand, for peo
 ## CI and packages
 
 GitHub Actions ([.github/workflows/ci.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/ci.yml)) runs when main
-changes (a merge) and for a release tag; on another branch, start it by hand from the Actions tab (Run workflow). It runs the build, the unit tests and clippy; the smoke tests on a headless desktop (the test server end to end, the tabs, the preferences, the session's window, the app's dialogs and manager, the shortcuts, input, several monitors, signing in, the clipboard, remote sound, the display and the pointer, drives and location, the graphics pipeline, classic drawing, and sound, the clipboard and drives after a reconnect, on our own test server, files from elsewhere and the keyring's prompt, and the unattended live cases); `cargo audit` (also weekly, for
+changes (a merge); a release tag only publishes (below). On another branch, start it by hand from the Actions tab (Run workflow). It runs the build, the unit tests and clippy; the smoke tests on a headless desktop (the test server end to end, the tabs, the preferences, the session's window, the app's dialogs and manager, the shortcuts, input, several monitors, signing in, the clipboard, remote sound, the display and the pointer, drives and location, the graphics pipeline, classic drawing, and sound, the clipboard and drives after a reconnect, on our own test server, files from elsewhere and the keyring's prompt, and the unattended live cases); `cargo audit` (also weekly, for
 advisories published since); and the packages, each kept as the run's artifact:
 
 - **.deb** built on Ubuntu 24.04, then installed with apt in a clean Ubuntu 24.04 container
@@ -100,6 +100,10 @@ git push origin v1.0.1
 ```
 
 `--cleanup=verbatim` keeps the notes' `## ` headings, which git would otherwise drop as
-comments. The tag's CI run builds and checks everything again, then publishes the GitHub
-release with the packages (its notes are the tag's message less the title) and updates
-the Flatpak repository. It stops if the tag doesn't match `Cargo.toml`'s version.
+comments. The tag builds and tests nothing again: CI publishes the packages of main's
+run on the same commit as the GitHub release (its notes are the tag's message less the
+title) and updates the Flatpak repository. It stops, saying why, if that run didn't pass,
+if its packages are gone (GitHub keeps them 90 days; run it again), or if the tag doesn't
+match `Cargo.toml`'s version. `scripts/release-run.sh v1.0.1` shows which run a tag would
+publish. If publishing itself failed, start CI by hand from the Actions tab (Run
+workflow, on main) with the tag in **release_tag**.
