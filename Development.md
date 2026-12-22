@@ -67,6 +67,12 @@ advisories published since); and the packages, each kept as the run's artifact:
   on GitHub Pages (`scripts/flatpak-repo.sh`, the `gh-pages` branch); its signing key is
   the secret `FLATPAK_GPG_KEY`, made once with `scripts/flatpak-key.sh`.
 
+CodeQL has a workflow of its own ([.github/workflows/codeql.yml](https://github.com/HLalumiere/rustytsc/blob/main/.github/workflows/codeql.yml)):
+it scans the Rust code, the Python scripts and the workflows on every push to any branch,
+on pull requests from forks, and weekly. A branch's run fails if it adds an alert of high
+or critical severity that main doesn't have: fix it, or dismiss it on GitHub with a
+reason, and run the job again. Test code isn't scanned.
+
 All three ship the vendored FreeRDP privately (`/usr/lib/rustytsc`, `/app/lib/rustytsc` in
 the Flatpak), beside a distribution's own FreeRDP, never instead of it. To build them
 yourself:
