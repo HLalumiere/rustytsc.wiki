@@ -50,6 +50,18 @@ WebAuthn (rdpewa) redirection.
 
 `bash scripts/smoke.sh` runs them all from one list, goes on after a failure, and ends with a table: each script's result, its checks passed, failed and skipped, and its seconds. `--jobs N` runs N scripts at once: each has a desktop, a bus, a keyring, a scratch folder and a port of its own, so they don't meet (a check that times something can still fail on a busy machine: run that script again alone). Name the ones to run (`bash scripts/smoke.sh clip sound`), or see the list with `--list`. `--ci` requires what CI's runner has, so a check that would skip for want of it fails instead. A new smoke script goes in the list in `scripts/smoke.sh`, with a port of its own: `bash scripts/smoke.sh --check`, which CI runs, fails otherwise.
 
+## The VNC protocol crate
+
+`crates/rfb` is our own client for RFB, VNC's protocol; the app doesn't use it yet. `cargo test` holds most of its checks: a strict test server that fails the test at the first rule the client breaks, a misbehaving mode of malformed messages, nine sessions recorded from real servers and replayed by the picture's hash (`crates/rfb/tests/streams`), and some twenty thousand sessions of spoiled bytes. Three scripts go further, by hand (none runs in CI):
+
+```sh
+bash scripts/rfb-servers.sh             # the crate against TigerVNC's Xvnc and x11vnc on this machine (a server that isn't installed is skipped)
+bash scripts/rfb-record.sh              # record the replayed sessions anew from those servers
+bash scripts/rfb-fuzz.sh tight 600      # cargo fuzz, one target for ten minutes (no names: every target, a minute each)
+```
+
+The fuzz targets (`crates/rfb/fuzz`) need nightly Rust and cargo-fuzz, which nothing else here does: `rustup toolchain install nightly --profile minimal && cargo install cargo-fuzz`.
+
 ## The connection option pages
 
 The [[Connection Options|Connection-Options]] pages are written by hand, for people. Their facts come from the settings catalog (`crates/rdpfile/src/catalog.rs`, with `tips.rs` for what each choice does and the risks):
