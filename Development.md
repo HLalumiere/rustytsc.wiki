@@ -19,6 +19,7 @@ bash scripts/input-smoke.sh             # keys, buttons, locks and the bar, chec
 bash scripts/outputs-smoke.sh           # several monitors and a 125 % one, on sway's outputs
 bash scripts/rt-server-smoke.sh         # sign-in and the server's end, on our own test server
 bash scripts/clip-smoke.sh              # the clipboard both ways, on our own test server
+CLIP_FLATPAK=1 bash scripts/clip-smoke.sh  # its file copies again, in the installed Flatpak
 bash scripts/sound-smoke.sh             # remote sound, likewise (silent without a private PipeWire)
 bash scripts/display-smoke.sh           # resizing, monitors and the pointer, likewise
 bash scripts/devices-smoke.sh           # drives and location, likewise

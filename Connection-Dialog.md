@@ -13,7 +13,7 @@ mstsc's "Remote Desktop Connection" dialog, with every setting rustytsc knows.
 - **"User name":** until you type in it, it shows the user you last used on that computer.
 - **"Connect"**, or Enter in either field, connects. With no computer, the dialog says "Enter the name of the remote computer."
 - **"Show Options"** opens every setting ("Hide Options" closes them).
-- **"Connections…"** opens the [[connection manager|Connection-Manager]] in the dialog's place. The dialog comes back when you close the manager.
+- **"Connections…"** opens the [[connection manager|Connection-Manager]] in the dialog's place. The dialog comes back when you close the manager. If you opened a second dialog meanwhile and chose "Connections…" there too, only the first comes back.
 
 The compact dialog has a fixed size, as mstsc's does. With the options open, the window can be resized: it grows so the page list shows whole, within the screen. Once you size it by hand, it keeps that size.
 
