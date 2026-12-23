@@ -103,4 +103,4 @@ The app and the live test runner also use switches kept out of `--help`:
 - `--capabilities` prints what this machine offers (GPU, decoders, compositor protocols, monitors), one line each, then exits.
 - `--credentials-fd=N`: the first sign-in reads the account and password from that pipe.
 - `--test-fd=IN,OUT` are the test panel's pipes.
-- `--test-drop=tcp:20` cuts the connection to the server 20 s after it is up (`udp:20`: the UDP tunnel), to test auto-reconnect. It's honoured only with `--test-fd`.
+- `--test-drop=tcp:20` cuts the connection to the server 20 s after it is up (`udp:20`: the UDP tunnel; `silent:20`: nothing comes from the server any more, and nothing says why), to test auto-reconnect. It's honoured only with `--test-fd`.

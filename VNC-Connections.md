@@ -25,6 +25,7 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 - **Several monitors** with "Use all my monitors" (`/multimon`): where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
 - **Pace:** a server that can send its updates as they come (TigerVNC can) does, with no request for each, so a slow link doesn't add its delay to every frame. It is held to what your screen shows, and sends nothing while the window is minimized or its tab isn't shown. Other servers are asked for each update when the one before is on screen.
 - **Quality:** with "Picture quality" on "Automatic" (the default), every picture is exact while it arrives in time. On a slow connection the photo-like parts come as JPEG, of a lower quality the slower it is, and better again when there is time for it. Text stays sharp where the server keeps it so (TigerVNC does). "Exact" and a JPEG quality of your own stay as chosen.
+- **A connection that drops:** when nothing comes from the server for three seconds, it is asked for a sign of life (where it can give one: TigerVNC can); after six more of nothing the connection is taken as dead. With "Reconnect if the connection is dropped" on (the default), the session then connects again by itself: at once, then every three seconds, up to "Reconnect attempts" times (20). A notice over the desktop shows each attempt, and closing the window stops it. It signs in with the password that signed it in before, and the desktop is the one you left. What you type while it is away is not sent later. A session the server itself ends (you logged out there, the server was stopped, another viewer took your place) is not brought back.
 - **Statistics** (☰ › Statistics): what the picture comes as (with the JPEG quality asked for), how much, the link's speed as the updates showed it, and the round trip to the server where it can be measured (TigerVNC).
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Clipboard:** text, both ways.
@@ -64,6 +65,8 @@ Each has a row in the dialog when the protocol is VNC, with a tooltip that says 
 | "Encryption" | `vnc security:i:1` or `2` | Require encryption (1), and a server that shows who it is (2) | Use it when the server has it |
 | "Connect to a server that asks for no sign-in" | `vnc allow none:i:1` | Connect to a server without a password. Only from your own settings | Off |
 | "Clipboard" | `redirectclipboard:i:0` | Keep the two clipboards apart | Shared |
+| "Reconnect if the connection is dropped" | `autoreconnection enabled:i:0` | Off: the session ends when its connection drops | On |
+| "Reconnect attempts" (advanced) | `autoreconnect max retries:i:N` | How many times to try, 1 to 1000 | 20 |
 
 The settings VNC shares with RDP (the window's size, full screen, the monitors, the keyboard's shortcuts, the connection bar) are the same rows and lines as for RDP. The [[options pages|General-Options]] list every setting with the protocols it is for.
 

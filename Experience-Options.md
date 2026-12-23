@@ -87,8 +87,8 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 | Draw the pointer on this computer | `vnc local cursor:i:1` |  | On | VNC |
 | Compression *(advanced)* | `vnc compression:i:N` |  | "The server's own" | VNC |
 | Encoding *(advanced)* | `vnc encoding:s:TEXT` |  | "Automatic" | VNC |
-| Reconnect if the connection is dropped | `autoreconnection enabled:i:1` |  | On | RDP |
-| Reconnect attempts *(advanced)* | `autoreconnect max retries:i:N` |  | 20 | RDP |
+| Reconnect if the connection is dropped | `autoreconnection enabled:i:1` |  | On | RDP, VNC |
+| Reconnect attempts *(advanced)* | `autoreconnect max retries:i:N` |  | 20 | RDP, VNC |
 | Workspace reconnect *(advanced)* | `enableworkspacereconnect:i:1` |  | Off | RDP |
 <!-- /generated -->
 
