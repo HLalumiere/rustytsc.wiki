@@ -7,8 +7,12 @@ mstsc's "Remote Desktop Connection" dialog, with every setting rustytsc knows.
 
 ## The compact dialog
 
+- **"Protocol":** how the remote computer is reached, "RDP" or "VNC", in a box of its own left of "Computer".
+  - "Show Options" then shows the settings the chosen protocol has. A page with nothing for it is hidden: for VNC, RD Gateway, RemoteApp and Network.
+  - Changing it loses nothing: the other protocol's settings are kept, and are there again when you go back.
+  - See [[VNC Connections|VNC-Connections]] for VNC's own settings.
 - **"Computer":** the remote computer, with a port if it isn't the protocol's usual one (`host:port`; 3389 for RDP, 5900 for VNC).
-  - `vnc://host` typed here chooses VNC in the "Protocol" row (see below) and leaves the computer's name.
+  - `vnc://host` typed here chooses VNC in "Protocol" and leaves the computer's name.
   - The clock button at its end ("Recent computers") lists the last ten computers, each with its user name. Picking one fills "Computer"; a VNC one is listed as `vnc://host` and chooses VNC too.
   - The list is kept in `~/.config/rustytsc/recent`. Connecting from the dialog, `rustytsc file.rdp` and `rustytsc /v:host` all add to it.
 - **"User name":** until you type in it, it shows the user you last used on that computer.
@@ -26,10 +30,7 @@ The settings are on eleven pages, listed down the side:
 
 [[Connection Options|Connection-Options]] describes every setting, page by page.
 
-**"Protocol"** (General page, "Logon settings") says how the remote computer is reached: "RDP" or "VNC".
-- The pages show the settings the chosen protocol has. A page with nothing for it is hidden: for VNC, RD Gateway, RemoteApp and Network.
-- Changing it loses nothing: the other protocol's settings are kept, and are there again when you go back.
-- See [[VNC Connections|VNC-Connections]] for VNC's own settings.
+The pages are those of the protocol chosen in "Protocol", beside "Computer". A group's editor in the [[connection manager|Connection-Manager]] has no "Computer": there "Protocol" is a row of the General page, under "Logon settings".
 
 <p>
   <img src="https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/dialog-search.png" width="49%" alt="Search all settings: every audio setting, each with its page and section">

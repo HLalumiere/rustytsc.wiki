@@ -2,8 +2,8 @@ rustytsc connects to VNC servers too: from the connection dialog, the connection
 
 ## Connecting
 
-- **In the dialog:** choose "VNC" in the "Protocol" row ("Show Options", General page), or type `vnc://host` in "Computer", which chooses it for you. The pages then show the settings VNC has.
-- **In the manager:** a connection's editor has the same "Protocol" row. VNC connections have a "VNC" label in the tree. See [[Connection Manager|Connection-Manager]].
+- **In the dialog:** choose "VNC" in "Protocol", left of "Computer", or type `vnc://host` in "Computer", which chooses it for you. "Show Options" then shows the settings VNC has.
+- **In the manager:** a connection's editor has the same "Protocol" box; a group's has it as a row of the General page. VNC connections have a "VNC" label in the tree. See [[Connection Manager|Connection-Manager]].
 - **From the command line:**
 
 ```sh

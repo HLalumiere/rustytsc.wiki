@@ -23,7 +23,7 @@ In the manager, a double-click connects in a tab. Right-click › "Connect in Ow
 
 To have plain `rustytsc` open the manager rather than the dialog, set ☰ › "Preferences…" › "Start with" to "Connection manager".
 
-To connect to a VNC server instead, type `vnc://host` in "Computer", or choose "VNC" in "Show Options" › "Protocol": see [[VNC Connections|VNC-Connections]].
+To connect to a VNC server instead, type `vnc://host` in "Computer", or choose "VNC" in "Protocol" beside it: see [[VNC Connections|VNC-Connections]].
 
 ## Open `.rdp` files
 
