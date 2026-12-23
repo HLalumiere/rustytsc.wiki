@@ -20,8 +20,9 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 
 ## What works
 
-- **The picture** in a window, a tab or full screen, drawn on the GPU, or on the CPU with `--renderer=shm`.
-- **Size:** where the server can change its desktop's size (TigerVNC does), the desktop follows the window. Where it can't, the picture is scaled to the window.
+- **The picture** in a window, a tab or full screen, drawn on the GPU, or on the CPU with `--renderer=shm`. JPEG pictures are finished on the GPU: it fills in their colours and converts them.
+- **H.264:** a server that sends its picture as H.264 video (wayvnc can) is decoded by the same decoders as RDP's video: VA-API or NVDEC where the GPU has them, software otherwise. It is asked for after the exact encodings; choose "H.264" under "Encoding" to ask for it first, which wayvnc needs (and start wayvnc with `--gpu`).
+- **Size:** where the server can change its desktop's size (TigerVNC does), the desktop follows the window. Where it can't, the picture is scaled to the window; enlarged, it stays sharp, with no blur over the letters.
 - **Several monitors** with "Use all my monitors" (`/multimon`): where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
 - **Pace:** a server that can send its updates as they come (TigerVNC can) does, with no request for each, so a slow link doesn't add its delay to every frame. It is held to what your screen shows, and sends nothing while the window is minimized or its tab isn't shown. Other servers are asked for each update when the one before is on screen.
 - **Quality:** with "Picture quality" on "Automatic" (the default), every picture is exact while it arrives in time. On a slow connection the photo-like parts come as JPEG, of a lower quality the slower it is, and better again when there is time for it. Text stays sharp where the server keeps it so (TigerVNC does). "Exact" and a JPEG quality of your own stay as chosen.
@@ -62,7 +63,7 @@ Each has a row in the dialog when the protocol is VNC, with a tooltip that says 
 | "Picture quality" | `vnc quality:i:0` to `11` | `11`, "Automatic": the exact picture while it arrives in time, JPEG on a slow connection. `10`, "Exact": always the exact picture. `0` to `9`: photo-like parts come as JPEG, at this quality: less bandwidth, less detail | Automatic |
 | "Draw the pointer on this computer" | `vnc local cursor:i:0` | Off: the server draws its pointer into the picture | On |
 | "Compression" (advanced) | `vnc compression:i:0` to `9` | How hard the server packs what it sends. `10`: the server decides | The server's own |
-| "Encoding" (advanced) | `vnc encoding:s:tight`, `zrle`, `hextile` or `raw` | The way of sending the picture that is asked for first | Automatic |
+| "Encoding" (advanced) | `vnc encoding:s:tight`, `zrle`, `hextile`, `raw` or `h264` | The way of sending the picture that is asked for first. "H.264" is video: less bandwidth for moving pictures, and not exact | Automatic |
 | "Encryption" | `vnc security:i:1` or `2` | Require encryption (1), and a server that shows who it is (2) | Use it when the server has it |
 | "Connect to a server that asks for no sign-in" | `vnc allow none:i:1` | Connect to a server without a password. Only from your own settings | Off |
 | "Clipboard" | `redirectclipboard:i:0` | Keep the two clipboards apart | Shared |

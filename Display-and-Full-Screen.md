@@ -12,7 +12,7 @@ How a session fills your screens: in a window, in full screen, on one monitor or
   - it slides away when unpinned, and can be dragged sideways.
 - **Ctrl+Alt+Enter** toggles fullscreen; the window comes back where the compositor places new windows.
 - **Dynamic resolution:** the remote desktop follows the window's size, in device pixels, without reconnecting.
-- **Smart sizing:** the desktop is scaled to the window on the GPU (bilinear when enlarging, trilinear when shrinking).
+- **Smart sizing:** the desktop is scaled to the window on the GPU. Enlarged, it stays sharp: each pixel drawn is the average of the desktop's pixels under it, so letters keep their edges (exact copies at two and three times the size). Made smaller, it is smoothed (trilinear), so text stays readable.
 - **Multi-monitor fullscreen like mstsc:**
   - one fullscreen window per selected monitor;
   - the layout goes to the server, so Windows sees separate screens (`use multimon`, `selectedmonitors`);
