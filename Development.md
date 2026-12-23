@@ -15,7 +15,7 @@ bash tests/live/run.sh                  # live test suite against a real host (d
 bash scripts/smoke.sh --jobs 4          # every smoke test below, four at once, then a table of what each did
 bash scripts/live-smoke.sh              # the live cases that need no one, on a headless desktop
 bash scripts/session-smoke.sh           # the session's window on the test server, driven with no one there
-bash scripts/launcher-smoke.sh          # the app's dialogs, manager and questions, likewise
+bash scripts/launcher-smoke.sh          # the app's dialogs, manager and questions, likewise (its VNC case runs Xvnc: skipped without tigervnc-standalone-server)
 bash scripts/input-smoke.sh             # keys, buttons, locks and the bar, checked at the test server
 bash scripts/outputs-smoke.sh           # several monitors and a 125 % one, on sway's outputs
 bash scripts/rt-server-smoke.sh         # sign-in and the server's end, on our own test server
