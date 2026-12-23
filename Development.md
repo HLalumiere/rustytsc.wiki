@@ -57,7 +57,7 @@ WebAuthn (rdpewa) redirection.
 `crates/rfb` is our own client for RFB, VNC's protocol, which VNC sessions use since 1.1.0. `cargo test` holds most of its checks: a strict test server that fails the test at the first rule the client breaks, a misbehaving mode of malformed messages, nine sessions recorded from real servers and replayed by the picture's hash (`crates/rfb/tests/streams`), and some twenty thousand sessions of spoiled bytes. Four scripts go further. The first two run with the smoke tests, here and in CI (the `vnc` shard); the other two by hand:
 
 ```sh
-bash scripts/vnc-smoke.sh               # the real session against Xvnc, on a headless desktop: 197 checks (build first; needs tigervnc-standalone-server)
+bash scripts/vnc-smoke.sh               # the real session against Xvnc, on a headless desktop: 200 checks (build first; needs tigervnc-standalone-server)
 bash scripts/rfb-servers.sh             # the crate against TigerVNC's Xvnc and x11vnc on this machine (a server that isn't installed is skipped)
 bash scripts/rfb-record.sh              # record the replayed sessions anew from those servers
 bash scripts/rfb-fuzz.sh tight 600      # cargo fuzz, one target for ten minutes (no names: every target, a minute each)
