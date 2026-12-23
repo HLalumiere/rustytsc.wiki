@@ -31,9 +31,10 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Mouse:** the three buttons and the wheel, both ways. The "back" and "forward" buttons work where the server takes them (TigerVNC from 1.15 on; older ones take seven buttons, and neither arrives). A virtual machine whose mouse is not a tablet (QEMU, Proxmox) is told how far the pointer moved, not where it is: its pointer follows yours only roughly, until you lock yours to it with Ctrl+Alt+M (again to release it; in a session's own window, not in the app's tabs and windows yet). The session's log says when the remote computer has such a mouse.
 - **Clipboard:** text, both ways.
+- **Sound** from a server that sends it, which is a virtual machine's display: QEMU's, and so Proxmox's. It plays here as RDP's sound does, with the same "Audio" line in the statistics, when "Remote audio playback" is "Play on this computer" (the default). The virtual machine needs a sound card, and its display an audio backend (QEMU's `-audiodev`, named by `audiodev=` in `-vnc`). Other VNC servers have no sound to send. This is written to QEMU's source and checked against our own test server; it hasn't been tried against a QEMU yet.
 - **Passwords:** the app asks for the server's password (and a user name, where the server has accounts). It is kept in the keyring if you say so, for the server and its port, or with the connection in the manager. `rustytsc-session /v:vnc://host --forget` removes the keyring's.
 
-VNC has no sound, drives, printers or other redirection, no RD Gateway and no RemoteApp: the dialog doesn't show those settings for a VNC connection.
+VNC has no microphone, drives, printers or other redirection, no RD Gateway and no RemoteApp: the dialog doesn't show those settings for a VNC connection.
 
 ## Sign-in and encryption
 
@@ -67,6 +68,9 @@ Each has a row in the dialog when the protocol is VNC, with a tooltip that says 
 | "Encryption" | `vnc security:i:1` or `2` | Require encryption (1), and a server that shows who it is (2) | Use it when the server has it |
 | "Connect to a server that asks for no sign-in" | `vnc allow none:i:1` | Connect to a server without a password. Only from your own settings | Off |
 | "Clipboard" | `redirectclipboard:i:0` | Keep the two clipboards apart | Shared |
+| "Remote audio playback" | `audiomode:i:1` or `2` | Don't ask the server for its sound. (Both do the same here: what the server plays on its own machine isn't ours to say) | Play on this computer |
+| "Audio buffer" (advanced) | `rustytsc audio latency:i:N` | The most sound held back so that short breaks don't cut it, 20 to 1000 ms | 150 |
+| "Sound delay" (advanced) | `rustytsc audio delay:i:N` | Hold the sound back at least this long, 0 to 1000 ms | 0 |
 | "Reconnect if the connection is dropped" | `autoreconnection enabled:i:0` | Off: the session ends when its connection drops | On |
 | "Reconnect attempts" (advanced) | `autoreconnect max retries:i:N` | How many times to try, 1 to 1000 | 20 |
 

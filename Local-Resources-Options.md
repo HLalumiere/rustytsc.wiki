@@ -11,7 +11,9 @@ From a file rustytsc didn't save, every kind of sharing on this page stays off u
 - "Play on remote computer": it plays on the remote computer's own speakers.
 - "Do not play": there is no sound.
 
-The next four settings are *(advanced)*, and apply only when the sound plays on this computer.
+A VNC connection has sound only where its server sends it, which a virtual machine's display does (QEMU, Proxmox): see [[VNC Connections|VNC-Connections]]. "Play on this computer" asks for it; the other two don't.
+
+The next four settings are *(advanced)*, and apply only when the sound plays on this computer. "Audio buffer" and "Sound delay" are for VNC too; the other two are RDP's.
 
 **Audio quality** is "Adjust to the connection" by default: better sound on a fast connection, lighter on a slow one. "High" always gives the best sound, and uses more bandwidth. "Medium" is in between. The remote computer picks the format from this setting; on a fast network Windows sends AAC at 44.1 kHz stereo, 96 kbit/s, in each mode. The session's log says which format it sends.
 
@@ -140,13 +142,13 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 <!-- generated -->
 | Setting | In a connection file | Switch | Default | Protocols |
 |---|---|---|---|---|
-| Remote audio playback | `audiomode:i:N` |  | "Play on this computer" | RDP |
+| Remote audio playback | `audiomode:i:N` |  | "Play on this computer" | RDP, VNC |
 | Remote audio recording | `audiocapturemode:i:N` |  | "Do not record" | RDP |
 | Audio quality *(advanced)* | `audioqualitymode:i:N` |  | "Adjust to the connection" | RDP |
 | Playback device *(advanced)* | `audiooutputdevice:s:TEXT` |  | Empty | RDP |
 | Recording device *(advanced)* | `audioinputdevice:s:TEXT` |  | Empty | RDP |
-| Audio buffer *(advanced)* | `rustytsc audio latency:i:N` | `--audio-latency` | 150 ms | RDP |
-| Sound delay *(advanced)* | `rustytsc audio delay:i:N` | `--audio-delay` | 0 ms | RDP |
+| Audio buffer *(advanced)* | `rustytsc audio latency:i:N` | `--audio-latency` | 150 ms | RDP, VNC |
+| Sound delay *(advanced)* | `rustytsc audio delay:i:N` | `--audio-delay` | 0 ms | RDP, VNC |
 | Audio output *(advanced)* | `rustytsc audio backend:s:TEXT` | `--audio-backend` | "rustytsc's player" | RDP |
 | Apply Windows key combinations | `keyboardhook:i:N` |  | "Only when using the full screen" | RDP, VNC |
 | No Ctrl+Alt+Del before signing in *(advanced)* | `disable ctrl+alt+del:i:1` |  | On | RDP |
