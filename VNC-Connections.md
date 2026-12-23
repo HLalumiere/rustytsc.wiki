@@ -73,6 +73,13 @@ The settings VNC shares with RDP (the window's size, full screen, the monitors, 
   - They never bring a password, and never "ignore the certificate". What was left out is said when the file opens, and written in the connection's notes when it is imported.
   - The file itself is never changed: opened in the dialog it is a new connection, saved as `.rustytsc` or `.rdp`.
 
+## Which servers
+
+- **Tested on every change:** TigerVNC (Xvnc) and x11vnc, with every way to sign in that TigerVNC has.
+- **Built for, not tested yet:** macOS Screen Sharing (the Mac account's name and password), RealVNC Server (its RSA-AES encryption), TightVNC and UltraVNC on Windows (UltraVNC's MS-Logon too), GNOME Remote Desktop, QEMU's display and Proxmox consoles (keys by scancode, so the guest's own layout decides what a key types).
+- If one of these misbehaves, a report with the log of `rustytsc-session FILE --debug=vnc` says what the server offered and what was chosen. The log holds the server's address: remove it first.
+- A QEMU display without a password needs "Connect to a server that asks for no sign-in".
+
 ## Not there yet
 
 - Files, pictures and formatted text in the clipboard.
