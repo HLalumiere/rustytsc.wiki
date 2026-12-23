@@ -30,12 +30,12 @@ From an `.rdp` file rustytsc didn't save, all four settings are dropped: a file 
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Debug topics *(advanced)* | `rustytsc debug:s:TEXT` | `--debug` | Empty |
-| FreeRDP log level *(advanced)* | `rustytsc log level:s:TEXT` | `--log-level` | "FreeRDP's default" |
-| FreeRDP log filter *(advanced)* | `rustytsc log filter:s:TEXT` | `--log-filter` | Empty |
-| Log file *(advanced)* | `rustytsc log file:s:PATH` | `--log-file` | Empty |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Debug topics *(advanced)* | `rustytsc debug:s:TEXT` | `--debug` | Empty | RDP, VNC |
+| FreeRDP log level *(advanced)* | `rustytsc log level:s:TEXT` | `--log-level` | "FreeRDP's default" | RDP |
+| FreeRDP log filter *(advanced)* | `rustytsc log filter:s:TEXT` | `--log-filter` | Empty | RDP |
+| Log file *(advanced)* | `rustytsc log file:s:PATH` | `--log-file` | Empty | RDP, VNC |
 <!-- /generated -->
 
 ---

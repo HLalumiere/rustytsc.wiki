@@ -2,10 +2,11 @@ Every switch of both programs. `rustytsc --help` and `rustytsc-session --help` l
 
 ## The app and the session
 
-`rustytsc [file.rdp] [/v:host] [/edit file.rdp] [switches]` is the app:
+`rustytsc [file] [/v:host] [/edit file] [switches]` is the app:
 - no file opens the dialog (or the manager, if [[Preferences]] say so);
-- a file or `/v:` connects at once;
-- `/edit file.rdp` opens a file in the dialog;
+- a file or `/v:` connects at once. The file is an `.rdp` file, a `.rustytsc` file (rustytsc's own, for what isn't RDP), or another program's: a VNC viewer's `.vnc` file or a Remmina profile (`.remmina`), which connect with what rustytsc reads of them, without their passwords;
+- `rustytsc vnc://host[:port]` connects to a VNC server from a link. A link can come from a web page, so it asks first, as a file from someone else does, and goes alone (no file, `/edit` or `/v:` with it); `/v:vnc://host[:port]` is your own command and doesn't ask. A `file://` link is taken as the file it names. A desktop hands both over when rustytsc opens a link or a file;
+- `/edit file` opens a file in the dialog;
 - `--manager` opens the connection manager;
 - every other switch below goes to the session (give ours as `--name=value` there);
 - `--version` prints the version.
@@ -20,7 +21,7 @@ For testing:
 - `--session-output=inherit` sends the sessions' output to the app's terminal instead of a log each (`~/.local/state/rustytsc/logs`).
 
 The connections directory from the command line:
-- `rustytsc --import=PATH` adds `.rdp` files, folders of them (subfolders become groups) or an exported `.rtd`; `--into=Group/Sub` picks a group that already exists (else the top); a folder becomes a group of its own name. The first import creates the directory. A file rustytsc didn't save asks in the terminal before its redirections are kept (without a terminal they are dropped); `--allow=clipboard,drives,…` keeps those without asking.
+- `rustytsc --import=PATH` adds connection files (`.rdp`, `.rustytsc`, a VNC viewer's `.vnc`, Remmina's `.remmina`), folders of them (subfolders become groups) or an exported `.rtd`; `--into=Group/Sub` picks a group that already exists (else the top); a folder becomes a group of its own name. The first import creates the directory. A file rustytsc didn't save asks in the terminal before its redirections are kept (without a terminal they are dropped); `--allow=clipboard,drives,…` keeps those without asking.
 - `rustytsc --list` prints the groups and connections; `rustytsc --connect="Group/Name"` connects one.
 - `rustytsc --directory-password` sets, changes or removes its password.
 

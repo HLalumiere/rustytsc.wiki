@@ -25,7 +25,7 @@ Each connection runs in a `rustytsc-session` process of its own.
 - **[[Connection and Security|Connection-and-Security]]:** sign-in, certificates, untrusted files, saved credentials.
 - **[[Connection Options|Connection-Options]]:** every setting of a connection, page by page as in the dialog.
 - **[[RDP Files|RDP-Files]]:** the `.rdp` format and how rustytsc reads it.
-- **[[VNC Connections|VNC-Connections]]:** connecting to VNC servers, from the command line for now.
+- **[[VNC Connections|VNC-Connections]]:** connecting to VNC servers, their settings and files.
 - **[[Command Line|Command-Line]]:** every switch of both programs.
 
 ## Help

@@ -5,4 +5,6 @@ rustytsc reads and writes standard `.rdp` files, the same files mstsc uses.
 - **Editing in place:** the connection dialog's Open, Save and Save As edit the file itself, so every setting it doesn't show is kept. Editing a signed file drops its signature, as mstsc does.
 - **Files from elsewhere** ask before they connect, and **signed files** are checked as mstsc checks them: see [[Connection and Security|Connection-and-Security]].
 - **Switches** can override any setting for one connection: see [[Command Line|Command-Line]], "The connection file".
+- **`.rustytsc` files** are the same format for a connection that isn't RDP (a [[VNC connection|VNC-Connections]]): rustytsc writes them instead of `.rdp`, so that mstsc and other RDP clients don't try to open them.
+- **Other programs' files:** a VNC viewer's `.vnc` file and a Remmina profile (`.remmina`) can be opened and imported; they are read, never written.
 - **Into the manager:** `.rdp` files and folders of them import into the connection manager, and any connection saves back out as an `.rdp` file: see [[Connection Manager|Connection-Manager]].

@@ -12,7 +12,7 @@ The settings of each connection are elsewhere: in the [[connection dialog|Connec
 
 ## Connections
 
-**"Open connections from files in":** where a connection opens when it comes from an `.rdp` file you open, `rustytsc FILE`, `/v:` or `--connect`.
+**"Open connections from files in":** where a connection opens when it comes from a connection file you open, `rustytsc FILE`, `/v:` or `--connect`.
 - "Their own window" (the default)
 - "A manager tab"
 

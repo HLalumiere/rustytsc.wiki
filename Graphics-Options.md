@@ -57,23 +57,23 @@ These are greyed out while the graphics pipeline is off, except "Pause drawing w
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Renderer *(advanced)* | `rustytsc renderer:s:TEXT` | `--renderer` | "GPU (EGL/GLES), CPU if that fails" |
-| H.264 decoder *(advanced)* | `rustytsc decoder:s:TEXT` | `--decoder` | "Automatic: NVDEC, VA-API, then software" |
-| Graphics pipeline (GFX) *(advanced)* | `rustytsc graphics pipeline:i:1` |  | On |
-| H.264 (AVC420) *(advanced)* | `rustytsc h264:i:1` |  | On |
-| Full colour H.264 (AVC444) *(advanced)* | `rustytsc avc444:i:1` |  | On |
-| AVC444 version 2 *(advanced)* | `rustytsc avc444v2:i:1` |  | On |
-| Progressive (RemoteFX) *(advanced)* | `rustytsc progressive:i:1` |  | On |
-| Progressive version 2 *(advanced)* | `rustytsc progressive v2:i:1` |  | On |
-| RemoteFX *(advanced)* | `rustytsc remotefx:i:1` |  | On |
-| Planar *(advanced)* | `rustytsc planar:i:1` |  | On |
-| NSCodec (without GFX) *(advanced)* | `rustytsc nscodec:i:1` |  | Off |
-| Small GFX cache *(advanced)* | `rustytsc small cache:i:1` |  | Off |
-| Thin client mode *(advanced)* | `rustytsc thin client:i:1` |  | Off |
-| Frames in flight *(advanced)* | `rustytsc frame acknowledge:i:N` |  | 2 |
-| Pause drawing while minimized *(advanced)* | `rustytsc suppress output:i:1` |  | On |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Renderer *(advanced)* | `rustytsc renderer:s:TEXT` | `--renderer` | "GPU (EGL/GLES), CPU if that fails" | RDP, VNC |
+| H.264 decoder *(advanced)* | `rustytsc decoder:s:TEXT` | `--decoder` | "Automatic: NVDEC, VA-API, then software" | RDP |
+| Graphics pipeline (GFX) *(advanced)* | `rustytsc graphics pipeline:i:1` |  | On | RDP |
+| H.264 (AVC420) *(advanced)* | `rustytsc h264:i:1` |  | On | RDP |
+| Full colour H.264 (AVC444) *(advanced)* | `rustytsc avc444:i:1` |  | On | RDP |
+| AVC444 version 2 *(advanced)* | `rustytsc avc444v2:i:1` |  | On | RDP |
+| Progressive (RemoteFX) *(advanced)* | `rustytsc progressive:i:1` |  | On | RDP |
+| Progressive version 2 *(advanced)* | `rustytsc progressive v2:i:1` |  | On | RDP |
+| RemoteFX *(advanced)* | `rustytsc remotefx:i:1` |  | On | RDP |
+| Planar *(advanced)* | `rustytsc planar:i:1` |  | On | RDP |
+| NSCodec (without GFX) *(advanced)* | `rustytsc nscodec:i:1` |  | Off | RDP |
+| Small GFX cache *(advanced)* | `rustytsc small cache:i:1` |  | Off | RDP |
+| Thin client mode *(advanced)* | `rustytsc thin client:i:1` |  | Off | RDP |
+| Frames in flight *(advanced)* | `rustytsc frame acknowledge:i:N` |  | 2 | RDP |
+| Pause drawing while minimized *(advanced)* | `rustytsc suppress output:i:1` |  | On | RDP |
 <!-- /generated -->
 
 ---

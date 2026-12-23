@@ -7,8 +7,9 @@ mstsc's "Remote Desktop Connection" dialog, with every setting rustytsc knows.
 
 ## The compact dialog
 
-- **"Computer":** the remote computer, with a port if it isn't 3389 (`host:port`).
-  - The clock button at its end ("Recent computers") lists the last ten computers, each with its user name. Picking one fills "Computer".
+- **"Computer":** the remote computer, with a port if it isn't the protocol's usual one (`host:port`; 3389 for RDP, 5900 for VNC).
+  - `vnc://host` typed here chooses VNC in the "Protocol" row (see below) and leaves the computer's name.
+  - The clock button at its end ("Recent computers") lists the last ten computers, each with its user name. Picking one fills "Computer"; a VNC one is listed as `vnc://host` and chooses VNC too.
   - The list is kept in `~/.config/rustytsc/recent`. Connecting from the dialog, `rustytsc file.rdp` and `rustytsc /v:host` all add to it.
 - **"User name":** until you type in it, it shows the user you last used on that computer.
 - **"Connect"**, or Enter in either field, connects. With no computer, the dialog says "Enter the name of the remote computer."
@@ -24,6 +25,11 @@ The settings are on eleven pages, listed down the side:
 - then RD Gateway, RemoteApp, Security, Network, Graphics and Diagnostics.
 
 [[Connection Options|Connection-Options]] describes every setting, page by page.
+
+**"Protocol"** (General page, "Logon settings") says how the remote computer is reached: "RDP" or "VNC".
+- The pages show the settings the chosen protocol has. A page with nothing for it is hidden: for VNC, RD Gateway, RemoteApp and Network.
+- Changing it loses nothing: the other protocol's settings are kept, and are there again when you go back.
+- See [[VNC Connections|VNC-Connections]] for VNC's own settings.
 
 <p>
   <img src="https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/dialog-search.png" width="49%" alt="Search all settings: every audio setting, each with its page and section">
@@ -53,9 +59,10 @@ The settings are on eleven pages, listed down the side:
 
 ## The menu (☰)
 
-- **"Open…"** opens an `.rdp` file in the dialog, to edit or connect.
+- **"Open…"** opens a connection file in the dialog, to edit or connect: an `.rdp` file or a `.rustytsc` file.
+  - A VNC viewer's `.vnc` file and a Remmina profile (`.remmina`) open as a new connection with what rustytsc reads of them. A message says what was left out (their passwords, always). Their file is never changed: "Save" asks for a new name.
 - **"Save"** writes the settings back to the file you opened. With no file open, it asks where, as "Save As…" does.
-- **"Save As…"** saves an `.rdp` file, named after the computer by default.
+- **"Save As…"** saves an `.rdp` file, named after the computer by default. A connection that isn't RDP is saved as a `.rustytsc` file instead: the same lines, in a file mstsc won't try to open.
   - The dialog edits the file in place, so every setting it doesn't show is kept.
   - Editing a signed file drops its signature, as mstsc does.
   - A file rustytsc saved opens later without the "Connect to …?" question. Its path and SHA-256 are kept in `~/.config/rustytsc/saved-files`.

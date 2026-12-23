@@ -49,20 +49,23 @@ Both of these are *(advanced)*, and do nothing for a RemoteApp connection (see [
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Computer | `full address:s:TEXT` | `/v` | Empty |
-| User name | `username:s:TEXT` | `--user` | Empty |
-| Domain *(advanced)* | `domain:s:TEXT` | `--domain` | Empty |
-| Always ask for credentials | `prompt for credentials:i:1` | `/prompt` | Off |
-| Alternate address *(advanced)* | `alternate full address:s:TEXT` |  | Empty |
-| Port *(advanced)* | `server port:i:N` |  | 3389 |
-| Load balancing info *(advanced)* | `loadbalanceinfo:s:TEXT` |  | Empty |
-| Connect to the console session *(advanced)* | `administrative session:i:1` | `/admin` | Off |
-| Connect to the console (old key) *(advanced)* | `connect to console:i:1` |  | Off |
-| Program *(advanced)* | `alternate shell:s:TEXT` |  | Empty |
-| Start in *(advanced)* | `shell working directory:s:TEXT` |  | Empty |
-| Window title *(advanced)* | `rustytsc title:s:TEXT` | `--title` | Empty |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Protocol | `rustytsc protocol:s:TEXT` |  | RDP | RDP, VNC |
+| Computer | `full address:s:TEXT` | `/v` | Empty | RDP, VNC |
+| User name | `username:s:TEXT` | `--user` | Empty | RDP, VNC |
+| Domain *(advanced)* | `domain:s:TEXT` | `--domain` | Empty | RDP |
+| Always ask for credentials | `prompt for credentials:i:1` | `/prompt` | Off | RDP, VNC |
+| Alternate address *(advanced)* | `alternate full address:s:TEXT` |  | Empty | RDP |
+| Port *(advanced)* | `server port:i:N` |  | 3389 | RDP |
+| Load balancing info *(advanced)* | `loadbalanceinfo:s:TEXT` |  | Empty | RDP |
+| Connect to the console session *(advanced)* | `administrative session:i:1` | `/admin` | Off | RDP |
+| Connect to the console (old key) *(advanced)* | `connect to console:i:1` |  | Off | RDP |
+| View only | `vnc view only:i:1` |  | Off | VNC |
+| Leave other viewers connected | `vnc shared:i:1` |  | On | VNC |
+| Program *(advanced)* | `alternate shell:s:TEXT` |  | Empty | RDP |
+| Start in *(advanced)* | `shell working directory:s:TEXT` |  | Empty | RDP |
+| Window title *(advanced)* | `rustytsc title:s:TEXT` | `--title` | Empty | RDP, VNC |
 <!-- /generated -->
 
 ---

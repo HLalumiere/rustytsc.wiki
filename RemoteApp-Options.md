@@ -35,18 +35,18 @@ All of these are *(advanced)*.
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Start a program instead of a desktop | `remoteapplicationmode:i:1` |  | Off |
-| Program | `remoteapplicationprogram:s:TEXT` | `--app` | Empty |
-| Arguments | `remoteapplicationcmdline:s:TEXT` | `--app-args` | Empty |
-| Name | `remoteapplicationname:s:TEXT` |  | Empty |
-| File to open *(advanced)* | `remoteapplicationfile:s:TEXT` |  | Empty |
-| Expand variables in the arguments on the server *(advanced)* | `remoteapplicationexpandcmdline:i:1` |  | On |
-| Expand variables in the working folder on the server *(advanced)* | `remoteapplicationexpandworkingdir:i:1` |  | On |
-| Program ID *(advanced)* | `remoteapplicationguid:s:TEXT` |  | Empty |
-| Skip the RemoteApp capability check *(advanced)* | `disableremoteappcapscheck:i:1` |  | Off |
-| Inject mouse moves *(advanced)* | `remoteappmousemoveinject:i:1` |  | Off |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Start a program instead of a desktop | `remoteapplicationmode:i:1` |  | Off | RDP |
+| Program | `remoteapplicationprogram:s:TEXT` | `--app` | Empty | RDP |
+| Arguments | `remoteapplicationcmdline:s:TEXT` | `--app-args` | Empty | RDP |
+| Name | `remoteapplicationname:s:TEXT` |  | Empty | RDP |
+| File to open *(advanced)* | `remoteapplicationfile:s:TEXT` |  | Empty | RDP |
+| Expand variables in the arguments on the server *(advanced)* | `remoteapplicationexpandcmdline:i:1` |  | On | RDP |
+| Expand variables in the working folder on the server *(advanced)* | `remoteapplicationexpandworkingdir:i:1` |  | On | RDP |
+| Program ID *(advanced)* | `remoteapplicationguid:s:TEXT` |  | Empty | RDP |
+| Skip the RemoteApp capability check *(advanced)* | `disableremoteappcapscheck:i:1` |  | Off | RDP |
+| Inject mouse moves *(advanced)* | `remoteappmousemoveinject:i:1` |  | Off | RDP |
 <!-- /generated -->
 
 ---

@@ -19,6 +19,7 @@ Open it with "Connections…" in the [[connection dialog|Connection-Dialog]], or
 - **Password changed on disk:** if the other rustytsc changed the directory's password, the question is "The directory's password changed meanwhile", with only "Reload" and "Save a Copy…" ("Keep Mine" would bring the old password back).
   - With a keyring, the copy opens only with your desktop keyring, not with the old password. ☰ › "Import…" or `rustytsc --import` brings it back without asking for a password.
   - Without a keyring, or if the keyring can't give its key ("The keyring can't open a copy"), the copy opens with the password the directory had before.
+- **Other versions:** a directory that holds a connection which isn't RDP (a VNC one) can't be opened by a rustytsc from before 1.2.0. It says the file is from a newer rustytsc and leaves it alone, instead of connecting it as RDP. A directory with RDP connections only opens in either.
 - **A backup it can't read** (one left by `sudo rustytsc`, say) is left as it is, with a warning in the log; saving goes on.
 
 The directory is created by the first connection or import.
@@ -28,13 +29,13 @@ The directory is created by the first connection or import.
 ![The manager with a connection chosen: its computer, account and settings, with Connect and Edit](https://raw.githubusercontent.com/HLalumiere/rustytsc/main/docs/images/manager-details.png)
 
 **On the left, the tree:**
-- groups and connections, with each connection's computer;
+- groups and connections, with each connection's protocol (a small "RDP" or "VNC" label) and computer;
 - a green dot ("Connected") while a connection has a session;
-- **"Search connections"** lists the matching connections, without their groups. Every word must match the name, the computer, the notes or the group's path.
+- **"Search connections"** lists the matching connections, without their groups. Every word must match the name, the computer, the protocol's label, the notes or the group's path.
 
 **On the right:**
 - **"Active sessions":** every running session, those started from dialogs too, each with "Disconnect".
-- **The selected connection:** its group, "Computer", "Account" ("password saved" or "asked when connecting"), the RD Gateway if any, and how many settings are set here or inherited (with the group each comes from). Then "Connect" and "Edit…".
+- **The selected connection:** its group, "Computer", "Protocol", "Account" ("password saved" or "asked when connecting"), the RD Gateway if any, and how many settings are set here or inherited (with the group each comes from). Then "Connect" and "Edit…".
 - **The selected group:** how many connections it holds and how many settings it sets for them, then "Edit Group Settings…".
 - **The tabs:** when the selected connection is open in a tab, the right side shows the tabs instead. See [[Tabs and Windows|Tabs-and-Windows]].
 
@@ -48,19 +49,23 @@ When the directory is there but couldn't be opened (its password prompt was canc
 - **Right-click** an entry for everything else:
   - on a connection: "Connect", "Connect in Own Window", "Edit…";
   - "New Connection Here", "New Group Here"; on a group, "Import Files Here…" and "Import a Folder Here…" too;
-  - "Rename…", "Duplicate" (a copy named "… (copy)", with everything in it), "Save as .rdp File…" (connections only), "Export with a Password…", "Delete…".
+  - "Rename…", "Duplicate" (a copy named "… (copy)", with everything in it), "Save as a File…" (connections only), "Export with a Password…", "Delete…".
 - **Drag and drop** moves entries:
   - drop on a group to put an entry at its end;
   - drop on a connection to put it just before that one.
   - An entry moved to another group takes that group's settings: a message says so.
 - **"Delete…"** asks first, and says how many entries are inside a group. A deletion can be undone from the backups (see above) until five more saves push it out.
-- **"Save as .rdp File…"** writes the connection's settings, inherited ones included, with the user name but without the password.
+- **"Save as a File…"** writes the connection's settings, inherited ones included, with the user name but without the password: an `.rdp` file, or a `.rustytsc` file for a connection that isn't RDP.
 
 From the dialog, ☰ › "Save to Directory" adds its connection at the top of the directory.
 
 ## Settings and groups
 
 Settings are inherited down the groups: a group's settings apply to everything in it, unless a subgroup or a connection sets its own.
+
+- **"Protocol" isn't inherited.** A connection's protocol is its own, and moving it to another group doesn't change it. A group's "Protocol" is what a new connection made in it starts with.
+- A group's editor shows every protocol's settings. Each connection takes the ones its own protocol has.
+- **A group's saved account** signs in the connections of the group's protocol only. A VNC connection in a group of RDP computers never sends that group's Windows password to the VNC server; it uses its own saved password, or asks.
 
 - **"Edit…"** opens the [[connection dialog|Connection-Dialog]] on the entry. In the editor:
   - each setting's tooltip says where its value comes from: "Set here.", "Inherited from “Group”." or "Inherited from the directory's defaults.";
@@ -84,11 +89,12 @@ Settings are inherited down the groups: a group's settings apply to everything i
 
 ## Import and export
 
-- **☰ › "Import Files…"** takes `.rdp` files and exported `.rtd` files, several at once, at the top of the tree. Right-click a group › "Import Files Here…" puts them in that group.
-  - An `.rdp` file becomes a connection named after the file.
+- **☰ › "Import Files…"** takes connection files and exported `.rtd` files, several at once, at the top of the tree. Right-click a group › "Import Files Here…" puts them in that group.
+  - An `.rdp` or `.rustytsc` file becomes a connection named after the file.
+  - A VNC viewer's `.vnc` file and a Remmina profile (`.remmina`, RDP or VNC) become connections too, named as the file names itself, a Remmina profile in its group. Their passwords are never brought over; the connection's notes say what was left out. See [[VNC Connections|VNC-Connections]].
   - A file rustytsc didn't save, and that asks for redirections, asks "Allow what this file asks for?". What you allow is kept with the connection.
   - An `.rtd` file asks for the password it was exported with ("Skip" passes it by).
-- **☰ › "Import a Folder…"**, or "Import a Folder Here…" on a group, takes a folder of `.rdp` files. The folder becomes a group, and its subfolders groups inside it (up to 32 levels; links aren't followed).
+- **☰ › "Import a Folder…"**, or "Import a Folder Here…" on a group, takes a folder of connection files (the same kinds). The folder becomes a group, and its subfolders groups inside it (up to 32 levels; links aren't followed).
 - **When an import meets entries that are already there:**
   - groups of the same name join. If their settings differ, "Groups with other settings" shows how, and asks: "Keep Mine", "Use Imported" or "Don't Import";
   - for connections already there, "Some entries are already there" asks: "Keep Both" (the imported ones get a number), "Replace" or "Don't Import".
@@ -105,7 +111,7 @@ Locked, rustytsc forgets the directory's contents until its password is typed ag
 
 ## From the command line
 
-- `rustytsc --import=PATH` imports `.rdp` files, folders of them or an `.rtd` file; `--into=Group/Sub` picks the group.
+- `rustytsc --import=PATH` imports connection files (`.rdp`, `.rustytsc`, `.vnc`, `.remmina`), folders of them or an `.rtd` file; `--into=Group/Sub` picks the group.
 - `rustytsc --list` prints the groups and connections.
 - `rustytsc --connect="Group/Name"` connects one.
 - `rustytsc --directory-password` sets, changes or removes the directory's password.

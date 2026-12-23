@@ -1,27 +1,33 @@
-rustytsc connects to VNC servers too, from version 1.1.0. For now a VNC connection is made from the command line or a connection file; the connection dialog and the manager don't offer VNC yet (see the [[Roadmap]]).
+rustytsc connects to VNC servers too: from the connection dialog, the connection manager, a file or the command line. A VNC connection uses the same windows, tabs, full screen and monitors as an RDP one; only what the protocol itself has differs.
 
 ## Connecting
 
+- **In the dialog:** choose "VNC" in the "Protocol" row ("Show Options", General page), or type `vnc://host` in "Computer", which chooses it for you. The pages then show the settings VNC has.
+- **In the manager:** a connection's editor has the same "Protocol" row. VNC connections have a "VNC" label in the tree. See [[Connection Manager|Connection-Manager]].
+- **From the command line:**
+
 ```sh
-rustytsc-session /v:vnc://host          # port 5900
-rustytsc-session /v:vnc://host:5901     # another port
-rustytsc-session desk.rustytsc          # a file whose address begins with vnc://
+rustytsc vnc://host            # port 5900
+rustytsc vnc://host:5901       # another port
+rustytsc desk.rustytsc         # a connection file
+rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 ```
 
 - The number after the colon is a port, not a display number: display `:1` is port 5901.
-- In a file, write `full address:s:vnc://host:5901`, or keep a plain address and add `rustytsc protocol:s:vnc`.
+- A desktop that opens `vnc://` links can open them with rustytsc: its desktop entry takes them.
+- **A link asks first.** `rustytsc vnc://host` is what a link on a web page or in a document starts, so it is treated as a file from someone else: "Connect to …?" shows the computer, the clipboard stays off unless you switch it on there, and the dialog's last settings aren't used. `rustytsc /v:vnc://host` is your own command: it connects with the dialog's last settings and asks nothing.
 - The other switches work as for RDP: `/f`, `/w:` and `/h:`, `/multimon`, `/span`, `/public`, `/prompt`. [[Command Line|Command-Line]] lists them.
 
 ## What works
 
-- **The picture** in a window or full screen, drawn on the GPU, or on the CPU with `--renderer=shm`.
+- **The picture** in a window, a tab or full screen, drawn on the GPU, or on the CPU with `--renderer=shm`.
 - **Size:** where the server can change its desktop's size (TigerVNC does), the desktop follows the window. Where it can't, the picture is scaled to the window.
-- **Several monitors** with `/multimon`: where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
+- **Several monitors** with "Use all my monitors" (`/multimon`): where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Clipboard:** text, both ways.
-- **Passwords** are kept in the keyring if you say so, for the server and its port. `rustytsc-session /v:vnc://host --forget` removes one.
+- **Passwords:** the app asks for the server's password (and a user name, where the server has accounts). It is kept in the keyring if you say so, for the server and its port, or with the connection in the manager. `rustytsc-session /v:vnc://host --forget` removes the keyring's.
 
-VNC has no sound, drives, printers or other redirection: those settings do nothing in a VNC connection.
+VNC has no sound, drives, printers or other redirection, no RD Gateway and no RemoteApp: the dialog doesn't show those settings for a VNC connection.
 
 ## Sign-in and encryption
 
@@ -32,30 +38,42 @@ rustytsc takes the strongest way to sign in that the server offers:
 | TLS with a certificate (VeNCrypt's X509 types) | Encrypted, and the server is checked | A certificate that can't be verified is shown first, as for RDP |
 | RSA-AES (RealVNC) | Encrypted. With its variant that protects the sign-in alone, not encrypted | The server's key and its fingerprints, to accept or refuse |
 | TLS without a certificate (TigerVNC's default, QEMU) | Encrypted, but the server isn't checked | A warning above the password: someone who takes the server's place could read and change everything |
-| VNC authentication, or Apple's sign-in | Not encrypted | "Not encrypted" in the window's title and above the password |
+| VNC authentication, or Apple's sign-in | Not encrypted | A warning above the password, and "Not encrypted" where the window's title starts; a tab has a warning sign instead |
 
-- A server that asks for no sign-in at all is refused, unless your own file says `vnc allow none:i:1`.
+- **"Encryption"** (Security page) says what you accept: "Use it when the server has it" (the default), "Require it", or "Require it, with a server that shows who it is". With the last two, a server that can't do it isn't connected to.
+- A server that asks for no sign-in at all is refused, unless "Connect to a server that asks for no sign-in" is on. A file from someone else can't turn it on.
 - `--cert-fingerprint=sha256:...` names the certificate or key to accept, and then nobody is asked.
 - [[Connection and Security|Connection-and-Security]] says how certificates are remembered.
 
-## Settings in the file
+## Settings
 
-These have no rows in the dialog yet. Write them in the file, or give one with `--set`, for example `--set "vnc view only:i:1"`.
+Each has a row in the dialog when the protocol is VNC, with a tooltip that says more. In a file they are these lines; `--set` gives one on the command line, for example `--set "vnc view only:i:1"`.
 
-| Line | What it does | Default |
-|---|---|---|
-| `rustytsc protocol:s:vnc` | The connection is a VNC one, whatever its address looks like | RDP |
-| `vnc view only:i:1` | Only look: nothing you type, click or copy is sent. The title begins with "View only" | Off |
-| `vnc shared:i:0` | Ask to be the only viewer. What happens to the others is the server's setting | Shared |
-| `vnc allow none:i:1` | Connect to a server that asks for no sign-in. Only read from a file of your own | Off |
-| `vnc quality:i:0` to `9` | Let the server send photo-like parts as JPEG, at this quality | The exact picture |
-| `vnc local cursor:i:0` | The server draws its pointer into the picture | Your pointer takes the remote shape |
-| `redirectclipboard:i:0` | Keep the two clipboards apart | Shared |
+| Row | Line | What it does | Default |
+|---|---|---|---|
+| "Protocol" | `rustytsc protocol:s:vnc` | The connection is a VNC one | RDP |
+| "View only" | `vnc view only:i:1` | Only look: nothing you type, click or copy is sent. The title begins with "View only" | Off |
+| "Leave other viewers connected" | `vnc shared:i:0` | Off: ask to be the only viewer. What happens to the others is the server's setting | On |
+| "Picture quality" | `vnc quality:i:0` to `9` | Photo-like parts come as JPEG, at this quality: less bandwidth, less detail. `10`: the exact picture | Exact |
+| "Draw the pointer on this computer" | `vnc local cursor:i:0` | Off: the server draws its pointer into the picture | On |
+| "Compression" (advanced) | `vnc compression:i:0` to `9` | How hard the server packs what it sends. `10`: the server decides | The server's own |
+| "Encoding" (advanced) | `vnc encoding:s:tight`, `zrle`, `hextile` or `raw` | The way of sending the picture that is asked for first | Automatic |
+| "Encryption" | `vnc security:i:1` or `2` | Require encryption (1), and a server that shows who it is (2) | Use it when the server has it |
+| "Connect to a server that asks for no sign-in" | `vnc allow none:i:1` | Connect to a server without a password. Only from your own settings | Off |
+| "Clipboard" | `redirectclipboard:i:0` | Keep the two clipboards apart | Shared |
 
-A file from someone else asks before it connects, as an `.rdp` file does. The only thing it can ask for is the clipboard. `rustytsc-session --check file` shows what a file would do without connecting.
+The settings VNC shares with RDP (the window's size, full screen, the monitors, the keyboard's shortcuts, the connection bar) are the same rows and lines as for RDP. The [[options pages|General-Options]] list every setting with the protocols it is for.
+
+## Files
+
+- **`.rustytsc`** is rustytsc's own connection file for what isn't RDP: the same lines as an `.rdp` file, in a file mstsc won't try to open. "Save As…" writes one for a VNC connection, and refuses the name `.rdp` for it.
+- A file from someone else asks before it connects, as an `.rdp` file does. The only thing it can ask for is the clipboard. `rustytsc-session --check file` shows what a file would do without connecting.
+- **Other programs' files:** "Open…", the manager's imports, `rustytsc --import` and `rustytsc FILE` read a VNC viewer's `.vnc` file (TigerVNC's and RealVNC's, and the like) and a Remmina profile (`.remmina`, RDP or VNC).
+  - They bring the computer, the user name and what rustytsc has a setting for: view only, shared, quality, compression, encoding, full screen, the clipboard; for a Remmina RDP profile, the size, the gateway, sound, the microphone, printers, smart cards, the monitors, the console and the start program too.
+  - They never bring a password, and never "ignore the certificate". What was left out is said when the file opens, and written in the connection's notes when it is imported.
+  - The file itself is never changed: opened in the dialog it is a new connection, saved as `.rustytsc` or `.rdp`.
 
 ## Not there yet
 
-- VNC in the connection dialog and the manager.
 - Files, pictures and formatted text in the clipboard.
 - SPICE connections.

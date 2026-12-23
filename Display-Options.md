@@ -59,25 +59,25 @@ These apply in full screen only.
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Size | `screen mode id:i:N` | `/f` | Full screen |
-| Width | `desktopwidth:i:N` | `/w` | 0 |
-| Height | `desktopheight:i:N` | `/h` | 0 |
-| Size preset (old key) *(advanced)* | `desktop size id:i:N` |  | 0 |
-| Use all my monitors for the remote session | `use multimon:i:1` | `/multimon` | Off |
-| Monitors to use | `selectedmonitors:s:TEXT` |  | All monitors |
-| Span the monitors *(advanced)* | `span monitors:i:1` | `/span` | Off |
-| Resize the remote desktop with the window | `dynamic resolution:i:1` |  | On |
-| Scale the remote desktop to the window | `smart sizing:i:1` |  | Off |
-| Scale *(advanced)* | `desktopscalefactor:i:N` |  | 0 % |
-| Device scale *(advanced)* | `devicescalefactor:i:N` |  | 0 % |
-| Maximize to the current displays *(advanced)* | `maximizetocurrentdisplays:i:1` |  | Off |
-| One monitor when windowed *(advanced)* | `singlemoninwindowedmode:i:1` |  | Off |
-| Colour depth | `session bpp:i:N` |  | "Highest Quality (32 bit)" |
-| Display the connection bar when I use the full screen | `displayconnectionbar:i:1` |  | On |
-| Pin the connection bar | `pinconnectionbar:i:1` |  | On |
-| Show statistics on connect *(advanced)* | `rustytsc statistics:i:1` | `--stats` | Off |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Size | `screen mode id:i:N` | `/f` | Full screen | RDP, VNC |
+| Width | `desktopwidth:i:N` | `/w` | 0 | RDP, VNC |
+| Height | `desktopheight:i:N` | `/h` | 0 | RDP, VNC |
+| Size preset (old key) *(advanced)* | `desktop size id:i:N` |  | 0 | RDP |
+| Use all my monitors for the remote session | `use multimon:i:1` | `/multimon` | Off | RDP, VNC |
+| Monitors to use | `selectedmonitors:s:TEXT` |  | All monitors | RDP, VNC |
+| Span the monitors *(advanced)* | `span monitors:i:1` | `/span` | Off | RDP, VNC |
+| Resize the remote desktop with the window | `dynamic resolution:i:1` |  | On | RDP, VNC |
+| Scale the remote desktop to the window | `smart sizing:i:1` |  | Off | RDP, VNC |
+| Scale *(advanced)* | `desktopscalefactor:i:N` |  | 0 % | RDP |
+| Device scale *(advanced)* | `devicescalefactor:i:N` |  | 0 % | RDP |
+| Maximize to the current displays *(advanced)* | `maximizetocurrentdisplays:i:1` |  | Off | RDP |
+| One monitor when windowed *(advanced)* | `singlemoninwindowedmode:i:1` |  | Off | RDP |
+| Colour depth | `session bpp:i:N` |  | "Highest Quality (32 bit)" | RDP |
+| Display the connection bar when I use the full screen | `displayconnectionbar:i:1` |  | On | RDP, VNC |
+| Pin the connection bar | `pinconnectionbar:i:1` |  | On | RDP, VNC |
+| Show statistics on connect *(advanced)* | `rustytsc statistics:i:1` | `--stats` | Off | RDP, VNC |
 <!-- /generated -->
 
 ---

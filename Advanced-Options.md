@@ -60,19 +60,19 @@ Leave these empty to use your domain's usual values.
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| If server authentication fails | `authentication level:i:N` |  | "Warn me" |
-| Accept these certificates *(advanced)* | `rustytsc certificate fingerprints:s:TEXT` | `--cert-fingerprint` | Empty |
-| KDC proxy *(advanced)* | `kdcproxyname:s:TEXT` |  | Empty |
-| Realm *(advanced)* | `rustytsc kerberos realm:s:TEXT` |  | Empty |
-| KDC URL *(advanced)* | `rustytsc kerberos kdc:s:TEXT` |  | Empty |
-| Credential cache *(advanced)* | `rustytsc kerberos cache:s:PATH` |  | Empty |
-| Keytab *(advanced)* | `rustytsc kerberos keytab:s:PATH` |  | Empty |
-| FAST armor cache *(advanced)* | `rustytsc kerberos armor:s:PATH` |  | Empty |
-| Ticket lifetime *(advanced)* | `rustytsc kerberos lifetime:s:TEXT` |  | Empty |
-| Ticket start time *(advanced)* | `rustytsc kerberos start time:s:TEXT` |  | Empty |
-| Renewable lifetime *(advanced)* | `rustytsc kerberos renewable lifetime:s:TEXT` |  | Empty |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| If server authentication fails | `authentication level:i:N` |  | "Warn me" | RDP |
+| Accept these certificates *(advanced)* | `rustytsc certificate fingerprints:s:TEXT` | `--cert-fingerprint` | Empty | RDP, VNC |
+| KDC proxy *(advanced)* | `kdcproxyname:s:TEXT` |  | Empty | RDP |
+| Realm *(advanced)* | `rustytsc kerberos realm:s:TEXT` |  | Empty | RDP |
+| KDC URL *(advanced)* | `rustytsc kerberos kdc:s:TEXT` |  | Empty | RDP |
+| Credential cache *(advanced)* | `rustytsc kerberos cache:s:PATH` |  | Empty | RDP |
+| Keytab *(advanced)* | `rustytsc kerberos keytab:s:PATH` |  | Empty | RDP |
+| FAST armor cache *(advanced)* | `rustytsc kerberos armor:s:PATH` |  | Empty | RDP |
+| Ticket lifetime *(advanced)* | `rustytsc kerberos lifetime:s:TEXT` |  | Empty | RDP |
+| Ticket start time *(advanced)* | `rustytsc kerberos start time:s:TEXT` |  | Empty | RDP |
+| Renewable lifetime *(advanced)* | `rustytsc kerberos renewable lifetime:s:TEXT` |  | Empty | RDP |
 <!-- /generated -->
 
 ---

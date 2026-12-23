@@ -138,41 +138,41 @@ These are *(advanced)*, and kept in the file for mstsc. They do nothing in rusty
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Remote audio playback | `audiomode:i:N` |  | "Play on this computer" |
-| Remote audio recording | `audiocapturemode:i:N` |  | "Do not record" |
-| Audio quality *(advanced)* | `audioqualitymode:i:N` |  | "Adjust to the connection" |
-| Playback device *(advanced)* | `audiooutputdevice:s:TEXT` |  | Empty |
-| Recording device *(advanced)* | `audioinputdevice:s:TEXT` |  | Empty |
-| Audio buffer *(advanced)* | `rustytsc audio latency:i:N` | `--audio-latency` | 150 ms |
-| Sound delay *(advanced)* | `rustytsc audio delay:i:N` | `--audio-delay` | 0 ms |
-| Audio output *(advanced)* | `rustytsc audio backend:s:TEXT` | `--audio-backend` | "rustytsc's player" |
-| Apply Windows key combinations | `keyboardhook:i:N` |  | "Only when using the full screen" |
-| No Ctrl+Alt+Del before signing in *(advanced)* | `disable ctrl+alt+del:i:1` |  | On |
-| Keyboard layout *(advanced)* | `rustytsc keyboard layout:i:N` |  | 0 |
-| Keyboard type *(advanced)* | `rustytsc keyboard type:i:N` |  | "IBM enhanced (101/102 keys)" |
-| Keyboard subtype *(advanced)* | `rustytsc keyboard subtype:i:N` |  | 0 |
-| Function keys *(advanced)* | `rustytsc keyboard function keys:i:N` |  | 12 |
-| Unicode input *(advanced)* | `rustytsc unicode input:i:1` |  | On |
-| Printers | `redirectprinters:i:1` |  | On |
-| Never redirect printers (old key) *(advanced)* | `disableprinterredirection:i:1` |  | Off |
-| Clipboard | `redirectclipboard:i:1` |  | On |
-| Never redirect the clipboard (old key) *(advanced)* | `disableclipboardredirection:i:1` |  | Off |
-| Smart cards | `redirectsmartcards:i:1` |  | On |
-| Security keys (WebAuthn) | `redirectwebauthn:i:1` |  | On |
-| Drives | `drivestoredirect:s:*` |  | None |
-| All drives (old key) *(advanced)* | `redirectdrives:i:1` |  | Off |
-| Cameras | `camerastoredirect:s:*` |  | None |
-| USB devices | `usbdevicestoredirect:s:*` |  | None |
-| Plug and Play devices *(advanced)* | `devicestoredirect:s:*` |  | None |
-| Serial ports | `redirectcomports:i:1` |  | Off |
-| Point of Service devices *(advanced)* | `redirectposdevices:i:1` |  | Off |
-| Location | `redirectlocation:i:1` |  | Off |
-| Position to send *(advanced)* | `rustytsc location:s:TEXT` | `--location` | Empty |
-| DirectX *(advanced)* | `redirectdirectx:i:1` |  | On |
-| Encode camera video *(advanced)* | `encode redirected video capture:i:1` |  | On |
-| Camera video quality *(advanced)* | `redirected video capture encoding quality:i:N` |  | "High compression" |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Remote audio playback | `audiomode:i:N` |  | "Play on this computer" | RDP |
+| Remote audio recording | `audiocapturemode:i:N` |  | "Do not record" | RDP |
+| Audio quality *(advanced)* | `audioqualitymode:i:N` |  | "Adjust to the connection" | RDP |
+| Playback device *(advanced)* | `audiooutputdevice:s:TEXT` |  | Empty | RDP |
+| Recording device *(advanced)* | `audioinputdevice:s:TEXT` |  | Empty | RDP |
+| Audio buffer *(advanced)* | `rustytsc audio latency:i:N` | `--audio-latency` | 150 ms | RDP |
+| Sound delay *(advanced)* | `rustytsc audio delay:i:N` | `--audio-delay` | 0 ms | RDP |
+| Audio output *(advanced)* | `rustytsc audio backend:s:TEXT` | `--audio-backend` | "rustytsc's player" | RDP |
+| Apply Windows key combinations | `keyboardhook:i:N` |  | "Only when using the full screen" | RDP, VNC |
+| No Ctrl+Alt+Del before signing in *(advanced)* | `disable ctrl+alt+del:i:1` |  | On | RDP |
+| Keyboard layout *(advanced)* | `rustytsc keyboard layout:i:N` |  | 0 | RDP |
+| Keyboard type *(advanced)* | `rustytsc keyboard type:i:N` |  | "IBM enhanced (101/102 keys)" | RDP |
+| Keyboard subtype *(advanced)* | `rustytsc keyboard subtype:i:N` |  | 0 | RDP |
+| Function keys *(advanced)* | `rustytsc keyboard function keys:i:N` |  | 12 | RDP |
+| Unicode input *(advanced)* | `rustytsc unicode input:i:1` |  | On | RDP |
+| Printers | `redirectprinters:i:1` |  | On | RDP |
+| Never redirect printers (old key) *(advanced)* | `disableprinterredirection:i:1` |  | Off | RDP |
+| Clipboard | `redirectclipboard:i:1` |  | On | RDP, VNC |
+| Never redirect the clipboard (old key) *(advanced)* | `disableclipboardredirection:i:1` |  | Off | RDP, VNC |
+| Smart cards | `redirectsmartcards:i:1` |  | On | RDP |
+| Security keys (WebAuthn) | `redirectwebauthn:i:1` |  | On | RDP |
+| Drives | `drivestoredirect:s:*` |  | None | RDP |
+| All drives (old key) *(advanced)* | `redirectdrives:i:1` |  | Off | RDP |
+| Cameras | `camerastoredirect:s:*` |  | None | RDP |
+| USB devices | `usbdevicestoredirect:s:*` |  | None | RDP |
+| Plug and Play devices *(advanced)* | `devicestoredirect:s:*` |  | None | RDP |
+| Serial ports | `redirectcomports:i:1` |  | Off | RDP |
+| Point of Service devices *(advanced)* | `redirectposdevices:i:1` |  | Off | RDP |
+| Location | `redirectlocation:i:1` |  | Off | RDP |
+| Position to send *(advanced)* | `rustytsc location:s:TEXT` | `--location` | Empty | RDP |
+| DirectX *(advanced)* | `redirectdirectx:i:1` |  | On | RDP |
+| Encode camera video *(advanced)* | `encode redirected video capture:i:1` |  | On | RDP |
+| Camera video quality *(advanced)* | `redirected video capture encoding quality:i:N` |  | "High compression" | RDP |
 <!-- /generated -->
 
 ---

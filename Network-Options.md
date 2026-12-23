@@ -44,20 +44,20 @@ From an `.rdp` file rustytsc didn't save, all four proxy settings are dropped, b
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| TCP only *(advanced)* | `rustytsc tcp only:i:1` | `--tcp-only` | Off |
-| Connect timeout *(advanced)* | `rustytsc connect timeout:i:N` |  | 15000 ms |
-| Acknowledgement timeout *(advanced)* | `rustytsc ack timeout:i:N` |  | 9000 ms |
-| TCP keepalive *(advanced)* | `rustytsc keepalive:i:1` |  | On |
-| Keepalive delay *(advanced)* | `rustytsc keepalive delay:i:N` |  | 5 s |
-| Keepalive interval *(advanced)* | `rustytsc keepalive interval:i:N` |  | 2 s |
-| Keepalive retries *(advanced)* | `rustytsc keepalive retries:i:N` |  | 3 |
-| Proxy *(advanced)* | `rustytsc proxy type:i:N` |  | "No proxy" |
-| Proxy server *(advanced)* | `rustytsc proxy host:s:TEXT` |  | Empty |
-| Proxy port *(advanced)* | `rustytsc proxy port:i:N` |  | 0 |
-| Proxy user name *(advanced)* | `rustytsc proxy user:s:TEXT` |  | Empty |
-| Client name *(advanced)* | `rustytsc client name:s:TEXT` |  | Empty |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| TCP only *(advanced)* | `rustytsc tcp only:i:1` | `--tcp-only` | Off | RDP |
+| Connect timeout *(advanced)* | `rustytsc connect timeout:i:N` |  | 15000 ms | RDP |
+| Acknowledgement timeout *(advanced)* | `rustytsc ack timeout:i:N` |  | 9000 ms | RDP |
+| TCP keepalive *(advanced)* | `rustytsc keepalive:i:1` |  | On | RDP |
+| Keepalive delay *(advanced)* | `rustytsc keepalive delay:i:N` |  | 5 s | RDP |
+| Keepalive interval *(advanced)* | `rustytsc keepalive interval:i:N` |  | 2 s | RDP |
+| Keepalive retries *(advanced)* | `rustytsc keepalive retries:i:N` |  | 3 | RDP |
+| Proxy *(advanced)* | `rustytsc proxy type:i:N` |  | "No proxy" | RDP |
+| Proxy server *(advanced)* | `rustytsc proxy host:s:TEXT` |  | Empty | RDP |
+| Proxy port *(advanced)* | `rustytsc proxy port:i:N` |  | 0 | RDP |
+| Proxy user name *(advanced)* | `rustytsc proxy user:s:TEXT` |  | Empty | RDP |
+| Client name *(advanced)* | `rustytsc client name:s:TEXT` |  | Empty | RDP |
 <!-- /generated -->
 
 ---

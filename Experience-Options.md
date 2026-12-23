@@ -67,25 +67,29 @@ Both of these are *(advanced)*, and on by default.
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Connection speed | `connection type:i:N` |  | Detect connection quality automatically |
-| Desktop background | `disable wallpaper:i:0` |  | On |
-| Font smoothing | `allow font smoothing:i:1` |  | On |
-| Desktop composition | `allow desktop composition:i:1` |  | On |
-| Show window contents while dragging | `disable full window drag:i:0` |  | On |
-| Menu and window animation | `disable menu anims:i:0` |  | On |
-| Visual styles | `disable themes:i:0` |  | On |
-| Cursor shadow and blinking *(advanced)* | `disable cursor setting:i:0` |  | On |
-| Persistent bitmap caching | `bitmapcachepersistenable:i:1` |  | On |
-| Bitmap cache size *(advanced)* | `bitmapcachesize:i:N` |  | 1500 KB |
-| Detect network quality *(advanced)* | `networkautodetect:i:1` |  | On |
-| Detect bandwidth *(advanced)* | `bandwidthautodetect:i:1` |  | On |
-| Compression *(advanced)* | `compression:i:N` |  | "On" |
-| Efficient multimedia streaming *(advanced)* | `videoplaybackmode:i:1` |  | On |
-| Reconnect if the connection is dropped | `autoreconnection enabled:i:1` |  | On |
-| Reconnect attempts *(advanced)* | `autoreconnect max retries:i:N` |  | 20 |
-| Workspace reconnect *(advanced)* | `enableworkspacereconnect:i:1` |  | Off |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Connection speed | `connection type:i:N` |  | Detect connection quality automatically | RDP |
+| Desktop background | `disable wallpaper:i:0` |  | On | RDP |
+| Font smoothing | `allow font smoothing:i:1` |  | On | RDP |
+| Desktop composition | `allow desktop composition:i:1` |  | On | RDP |
+| Show window contents while dragging | `disable full window drag:i:0` |  | On | RDP |
+| Menu and window animation | `disable menu anims:i:0` |  | On | RDP |
+| Visual styles | `disable themes:i:0` |  | On | RDP |
+| Cursor shadow and blinking *(advanced)* | `disable cursor setting:i:0` |  | On | RDP |
+| Persistent bitmap caching | `bitmapcachepersistenable:i:1` |  | On | RDP |
+| Bitmap cache size *(advanced)* | `bitmapcachesize:i:N` |  | 1500 KB | RDP |
+| Detect network quality *(advanced)* | `networkautodetect:i:1` |  | On | RDP |
+| Detect bandwidth *(advanced)* | `bandwidthautodetect:i:1` |  | On | RDP |
+| Compression *(advanced)* | `compression:i:N` |  | "On" | RDP |
+| Efficient multimedia streaming *(advanced)* | `videoplaybackmode:i:1` |  | On | RDP |
+| Picture quality | `vnc quality:i:N` |  | "Exact" | VNC |
+| Draw the pointer on this computer | `vnc local cursor:i:1` |  | On | VNC |
+| Compression *(advanced)* | `vnc compression:i:N` |  | "The server's own" | VNC |
+| Encoding *(advanced)* | `vnc encoding:s:TEXT` |  | "Automatic" | VNC |
+| Reconnect if the connection is dropped | `autoreconnection enabled:i:1` |  | On | RDP |
+| Reconnect attempts *(advanced)* | `autoreconnect max retries:i:N` |  | 20 | RDP |
+| Workspace reconnect *(advanced)* | `enableworkspacereconnect:i:1` |  | Off | RDP |
 <!-- /generated -->
 
 ---

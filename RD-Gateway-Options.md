@@ -62,20 +62,20 @@ All of these are *(advanced)*, and on by default. They say which ways rustytsc m
 Every setting on this page, with its line in an `.rdp` file, the switch that sets it for one connection, and its default. [[Connection Options|Connection-Options]] explains the columns.
 
 <!-- generated -->
-| Setting | In an `.rdp` file | Switch | Default |
-|---|---|---|---|
-| Use an RD Gateway server | `gatewayusagemethod:i:N` |  | "Don't use an RD Gateway server" |
-| Server name | `gatewayhostname:s:TEXT` | `/g` | Empty |
-| Logon method | `gatewaycredentialssource:i:N` |  | "Allow me to select later" |
-| Settings *(advanced)* | `gatewayprofileusagemethod:i:N` |  | "Use the default settings" |
-| Use my RD Gateway credentials for the remote computer | `promptcredentialonce:i:1` |  | On |
-| Use the redirection server name *(advanced)* | `use redirection server name:i:1` |  | Off |
-| The gateway is a KDC proxy *(advanced)* | `rdgiskdcproxy:i:1` |  | Off |
-| HTTP transport *(advanced)* | `rustytsc gateway http:i:1` |  | On |
-| WebSocket over HTTP *(advanced)* | `rustytsc gateway websocket:i:1` |  | On |
-| RPC transport (older gateways) *(advanced)* | `rustytsc gateway rpc:i:1` |  | On |
-| UDP transport *(advanced)* | `rustytsc gateway udp:i:1` |  | On |
-| Brokering type *(advanced)* | `gatewaybrokeringtype:i:1` |  | Off |
+| Setting | In a connection file | Switch | Default | Protocols |
+|---|---|---|---|---|
+| Use an RD Gateway server | `gatewayusagemethod:i:N` |  | "Don't use an RD Gateway server" | RDP |
+| Server name | `gatewayhostname:s:TEXT` | `/g` | Empty | RDP |
+| Logon method | `gatewaycredentialssource:i:N` |  | "Allow me to select later" | RDP |
+| Settings *(advanced)* | `gatewayprofileusagemethod:i:N` |  | "Use the default settings" | RDP |
+| Use my RD Gateway credentials for the remote computer | `promptcredentialonce:i:1` |  | On | RDP |
+| Use the redirection server name *(advanced)* | `use redirection server name:i:1` |  | Off | RDP |
+| The gateway is a KDC proxy *(advanced)* | `rdgiskdcproxy:i:1` |  | Off | RDP |
+| HTTP transport *(advanced)* | `rustytsc gateway http:i:1` |  | On | RDP |
+| WebSocket over HTTP *(advanced)* | `rustytsc gateway websocket:i:1` |  | On | RDP |
+| RPC transport (older gateways) *(advanced)* | `rustytsc gateway rpc:i:1` |  | On | RDP |
+| UDP transport *(advanced)* | `rustytsc gateway udp:i:1` |  | On | RDP |
+| Brokering type *(advanced)* | `gatewaybrokeringtype:i:1` |  | Off | RDP |
 <!-- /generated -->
 
 ---
