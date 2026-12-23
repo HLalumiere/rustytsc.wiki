@@ -24,7 +24,8 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 - **Size:** where the server can change its desktop's size (TigerVNC does), the desktop follows the window. Where it can't, the picture is scaled to the window.
 - **Several monitors** with "Use all my monitors" (`/multimon`): where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
 - **Pace:** a server that can send its updates as they come (TigerVNC can) does, with no request for each, so a slow link doesn't add its delay to every frame. It is held to what your screen shows, and sends nothing while the window is minimized or its tab isn't shown. Other servers are asked for each update when the one before is on screen.
-- **Statistics** (☰ › Statistics): what the picture comes as, how much, and the round trip to the server where it can be measured (TigerVNC).
+- **Quality:** with "Picture quality" on "Automatic" (the default), every picture is exact while it arrives in time. On a slow connection the photo-like parts come as JPEG, of a lower quality the slower it is, and better again when there is time for it. Text stays sharp where the server keeps it so (TigerVNC does). "Exact" and a JPEG quality of your own stay as chosen.
+- **Statistics** (☰ › Statistics): what the picture comes as (with the JPEG quality asked for), how much, the link's speed as the updates showed it, and the round trip to the server where it can be measured (TigerVNC).
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Clipboard:** text, both ways.
 - **Passwords:** the app asks for the server's password (and a user name, where the server has accounts). It is kept in the keyring if you say so, for the server and its port, or with the connection in the manager. `rustytsc-session /v:vnc://host --forget` removes the keyring's.
@@ -56,7 +57,7 @@ Each has a row in the dialog when the protocol is VNC, with a tooltip that says 
 | "Protocol" | `rustytsc protocol:s:vnc` | The connection is a VNC one | RDP |
 | "View only" | `vnc view only:i:1` | Only look: nothing you type, click or copy is sent. The title begins with "View only" | Off |
 | "Leave other viewers connected" | `vnc shared:i:0` | Off: ask to be the only viewer. What happens to the others is the server's setting | On |
-| "Picture quality" | `vnc quality:i:0` to `9` | Photo-like parts come as JPEG, at this quality: less bandwidth, less detail. `10`: the exact picture | Exact |
+| "Picture quality" | `vnc quality:i:0` to `11` | `11`, "Automatic": the exact picture while it arrives in time, JPEG on a slow connection. `10`, "Exact": always the exact picture. `0` to `9`: photo-like parts come as JPEG, at this quality: less bandwidth, less detail | Automatic |
 | "Draw the pointer on this computer" | `vnc local cursor:i:0` | Off: the server draws its pointer into the picture | On |
 | "Compression" (advanced) | `vnc compression:i:0` to `9` | How hard the server packs what it sends. `10`: the server decides | The server's own |
 | "Encoding" (advanced) | `vnc encoding:s:tight`, `zrle`, `hextile` or `raw` | The way of sending the picture that is asked for first | Automatic |

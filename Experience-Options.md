@@ -83,7 +83,7 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 | Detect bandwidth *(advanced)* | `bandwidthautodetect:i:1` |  | On | RDP |
 | Compression *(advanced)* | `compression:i:N` |  | "On" | RDP |
 | Efficient multimedia streaming *(advanced)* | `videoplaybackmode:i:1` |  | On | RDP |
-| Picture quality | `vnc quality:i:N` |  | "Exact" | VNC |
+| Picture quality | `vnc quality:i:N` |  | "Automatic" | VNC |
 | Draw the pointer on this computer | `vnc local cursor:i:1` |  | On | VNC |
 | Compression *(advanced)* | `vnc compression:i:N` |  | "The server's own" | VNC |
 | Encoding *(advanced)* | `vnc encoding:s:TEXT` |  | "Automatic" | VNC |
