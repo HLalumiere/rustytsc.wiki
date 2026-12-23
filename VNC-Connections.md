@@ -23,6 +23,8 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 - **The picture** in a window, a tab or full screen, drawn on the GPU, or on the CPU with `--renderer=shm`.
 - **Size:** where the server can change its desktop's size (TigerVNC does), the desktop follows the window. Where it can't, the picture is scaled to the window.
 - **Several monitors** with "Use all my monitors" (`/multimon`): where the server takes a layout, it gets one screen for each of your monitors. Where its screens are fixed, each of them is shown on one of your monitors. `/span` stretches one picture over all of them.
+- **Pace:** a server that can send its updates as they come (TigerVNC can) does, with no request for each, so a slow link doesn't add its delay to every frame. It is held to what your screen shows, and sends nothing while the window is minimized or its tab isn't shown. Other servers are asked for each update when the one before is on screen.
+- **Statistics** (☰ › Statistics): what the picture comes as, how much, and the round trip to the server where it can be measured (TigerVNC).
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Clipboard:** text, both ways.
 - **Passwords:** the app asks for the server's password (and a user name, where the server has accounts). It is kept in the keyring if you say so, for the server and its port, or with the connection in the manager. `rustytsc-session /v:vnc://host --forget` removes the keyring's.
