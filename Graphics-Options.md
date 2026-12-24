@@ -61,6 +61,7 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 |---|---|---|---|---|
 | Renderer *(advanced)* | `rustytsc renderer:s:TEXT` | `--renderer` | "GPU (EGL/GLES), CPU if that fails" | RDP, VNC |
 | H.264 decoder *(advanced)* | `rustytsc decoder:s:TEXT` | `--decoder` | "Automatic: NVDEC, VA-API, then software" | RDP |
+| Sharper colour in H.264 video *(advanced)* | `rustytsc guided colour:i:1` |  | Off | RDP, VNC |
 | Graphics pipeline (GFX) *(advanced)* | `rustytsc graphics pipeline:i:1` |  | On | RDP |
 | H.264 (AVC420) *(advanced)* | `rustytsc h264:i:1` |  | On | RDP |
 | Full colour H.264 (AVC444) *(advanced)* | `rustytsc avc444:i:1` |  | On | RDP |
