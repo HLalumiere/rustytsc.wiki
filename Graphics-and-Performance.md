@@ -75,4 +75,36 @@ In the tables: "frames never shown" are frames of the film that were never on th
 
 Measured 2026-12-23, 20 s a run. A desktop PC with an 8-core processor, in WSL2. rustytsc 1.2.11; Xtigervnc 1.13.1+dfsg-2build2; TigerVNC's vncviewer 1.13.1+dfsg-2build2, remote-viewer 11.0-3build2 with gtk-vnc 1.3.1-1build2, Remmina 1.4.43+dfsg-0ubuntu0.24.04.2 with libvncclient 0.9.14+dfsg-1ubuntu0.2, Xwayland 2:23.2.6-1ubuntu0.8, sway 1.9-1build2.
 
+### A picture that stands still
+
+JPEG makes a moving picture light, and leaves marks: a little noise around every edge, smears around letters. They don't matter while the picture moves. They do on a picture you read. `scripts/compare-vnc.sh --still` plays a film that stops on its last frame (a fractal with a panel of text), and compares what each viewer then shows with the picture the server has, pixel by pixel.
+
+What the figures say:
+
+- **rustytsc shows the server's picture, to the last bit**, one to three seconds after the film stopped (six through 10 Mbit/s from a server that packs less well). What came as JPEG is asked for again without JPEG, a part at a time. That was 0.9 MB here, about a hundredth of what the film took on the fast link.
+- **TigerVNC's viewer keeps what it got.** From TigerVNC's own server that is nearly exact: the server sends a still picture once more by itself, as JPEG of its best quality, and four pixels of ten stay off by up to 4 of 255, which nobody sees. From x11vnc, which sends nothing again, seven pixels of ten stay off, by up to 35 on the fast link and 61 on the slow one, for as long as the picture stands.
+- **remote-viewer and Remmina are exact too**, because they never take JPEG: they are the two that show one or two frames a second on the slow link above. The repair gives the still picture of the exact viewers with the moving picture of the JPEG ones.
+
+The picture six seconds after the film stopped (the share of the pixels that aren't the server's / the mean distance of a colour / the greatest, of 255):
+
+| Viewer | Xvnc | Xvnc through 10 Mbit/s | x11vnc | x11vnc through 10 Mbit/s |
+|---|---|---|---|---|
+| rustytsc | exact | exact | exact | exact |
+| rustytsc, asked for JPEG 8 | exact | exact | exact | exact |
+| the same with "Make a still picture exact" off | 39.5 % / 0.20 / 4 | 42.2 % / 0.21 / 4 | 68.0 % / 1.19 / 34 | 67.7 % / 1.17 / 40 |
+| TigerVNC's vncviewer | 41.3 % / 0.21 / 4 | 45.3 % / 0.23 / 4 | 70.4 % / 1.18 / 35 | 73.6 % / 2.22 / 61 |
+| remote-viewer (gtk-vnc) | exact | exact | exact | exact |
+| Remmina (libvncclient) | exact | exact | exact | exact |
+
+And how soon rustytsc's picture is exact (asked for JPEG 8; with "Automatic" the fast link's picture is exact all along):
+
+| After the last frame | Xvnc | Xvnc through 10 Mbit/s | x11vnc | x11vnc through 10 Mbit/s |
+|---|---|---|---|---|
+| 0.25 s | 48.1 % / 0.55 / 33 | 73.5 % / 1.40 / 44 | 68.8 % / 1.20 / 34 | 67.8 % / 1.17 / 40 |
+| 1 s | exact | 58.5 % / 0.72 / 28 | 68.4 % / 1.20 / 34 | 67.7 % / 1.17 / 40 |
+| 3 s | exact | exact | exact | 16.6 % / 0.15 / 28 |
+| 6 s | exact | exact | exact | exact |
+
+Measured 2026-12-23 on the same machine, with rustytsc 1.2.13 and the repair (in rustytsc since 1.3.0), and x11vnc 0.9.16. The repair waits half a second after the last JPEG, and longer after a try the server answered with JPEG again. "Make a still picture exact" (Experience, advanced) turns it off. A picture that came as H.264 is not asked for again.
+
 The viewers ran on a headless sway that draws on the processor, in WSL2: the figures compare the viewers with one another on this machine, and a desktop that composes on the GPU gives other absolute numbers. TigerVNC's viewer is an X program: it ran on an Xwayland of its own, whose processor time is counted with it. Not measured: H.264 (Xvnc doesn't send it), the sharp scaling, sound, and anything a person has to judge.
