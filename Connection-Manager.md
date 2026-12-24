@@ -86,6 +86,7 @@ Settings are inherited down the groups: a group's settings apply to everything i
 - **Full screen and RemoteApp** connections always use the session's own windows.
 - **Saved passwords:** a password saved in the directory answers the sign-in. If the server refuses it, the "Enter your credentials" dialog asks.
   - "Always ask for credentials" (on the General page), or `/prompt`, asks every time.
+  - To a VNC server that isn't encrypted, or doesn't show who it is, the saved password goes only once you accept that: see [[VNC Connections|VNC-Connections]].
 
 ## Import and export
 
@@ -94,11 +95,12 @@ Settings are inherited down the groups: a group's settings apply to everything i
   - A VNC viewer's `.vnc` file and a Remmina profile (`.remmina`, RDP or VNC) become connections too, named as the file names itself, a Remmina profile in its group. Their passwords are never brought over; the connection's notes say what was left out. See [[VNC Connections|VNC-Connections]].
   - A file rustytsc didn't save, and that asks for redirections, asks "Allow what this file asks for?". What you allow is kept with the connection.
   - An `.rtd` file asks for the password it was exported with ("Skip" passes it by).
+  - "Cancel Import" stops with nothing imported; with more files that ask, one answer can be given for all of them.
 - **☰ › "Import a Folder…"**, or "Import a Folder Here…" on a group, takes a folder of connection files (the same kinds). The folder becomes a group, and its subfolders groups inside it (up to 32 levels; links aren't followed).
 - **When an import meets entries that are already there:**
   - groups of the same name join. If their settings differ, "Groups with other settings" shows how, and asks: "Keep Mine", "Use Imported" or "Don't Import";
   - for connections already there, "Some entries are already there" asks: "Keep Both" (the imported ones get a number), "Replace" or "Don't Import".
-- **☰ › "Export Directory…"** writes all of it to an `.rtd` file, encrypted with a password you choose (typed twice), saved passwords included. Right-click › "Export with a Password…" exports one group or connection, with the settings it inherits.
+- **☰ › "Export Directory…"** writes all of it to an `.rtd` file, encrypted with a password you choose (typed twice), saved passwords included. Right-click › "Export with a Password…" exports one group or connection, with the settings it inherits. An export takes along only the inherited accounts its connections sign in with.
   - Import the file on this computer or another, with its password.
 
 ## Locking

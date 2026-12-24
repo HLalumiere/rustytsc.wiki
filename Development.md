@@ -5,7 +5,7 @@ Building rustytsc, testing it, and how CI makes the packages. [CONTRIBUTING.md](
 Ubuntu 24.04 (WSL2 or bare metal):
 
 ```sh
-git submodule update --init --depth 1   # vendor/FreeRDP, pinned to 3.33.1
+git submodule update --init --depth 1   # vendor/FreeRDP, pinned to 3.35.0
 bash scripts/setup-wsl.sh               # build deps + Rust
 bash scripts/cargo.sh test --workspace  # cargo with the target dir on the Linux filesystem
 bash scripts/cargo.sh run -p rustytsc   # the app from source (-- --manager for the manager)

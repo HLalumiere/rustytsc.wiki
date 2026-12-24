@@ -10,7 +10,7 @@ The `/f` switch starts in full screen; `/w:1280 /h:800` starts in a window of th
 
 ## Several monitors
 
-**Use all my monitors for the remote session** gives the remote computer one monitor for each of yours, in full screen. Windows then sees separate screens, as you have them: a program maximizes onto one screen, and the taskbar sits on the main one.
+**Use all my monitors for the remote session** gives the remote computer one monitor for each of yours, in full screen. Screens that show the same picture count as one monitor. Windows then sees separate screens, as you have them: a program maximizes onto one screen, and the taskbar sits on the main one.
 
 **Monitors to use** picks which of your monitors it uses, with "Choose…". None ticked means all of them. `rustytsc-session /l` lists the monitors with the numbers an `.rdp` file uses.
 

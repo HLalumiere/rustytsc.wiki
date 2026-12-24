@@ -1,7 +1,7 @@
 This project stands on the work of many others. Thank you to everyone who built these.
 
 ## Protocol
-- [FreeRDP](https://github.com/FreeRDP/FreeRDP) 3.33.1 (Apache-2.0), vendored in
+- [FreeRDP](https://github.com/FreeRDP/FreeRDP) 3.35.0 (Apache-2.0), vendored in
   `vendor/FreeRDP`, including WinPR. It implements the RDP protocol, codecs and channels.
 
 ## Rust crates

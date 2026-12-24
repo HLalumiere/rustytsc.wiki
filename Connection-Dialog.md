@@ -14,7 +14,7 @@ mstsc's "Remote Desktop Connection" dialog, with every setting rustytsc knows.
 - **"Computer":** the remote computer, with a port if it isn't the protocol's usual one (`host:port`; 3389 for RDP, 5900 for VNC).
   - `vnc://host` typed here chooses VNC in "Protocol" and leaves the computer's name.
   - The clock button at its end ("Recent computers") lists the last ten computers, each with its user name. Picking one fills "Computer"; a VNC one is listed as `vnc://host` and chooses VNC too.
-  - The list is kept in `~/.config/rustytsc/recent`. Connecting from the dialog, `rustytsc file.rdp` and `rustytsc /v:host` all add to it.
+  - The list is kept in `~/.config/rustytsc/recent`. Connecting from the dialog, `rustytsc file.rdp` and `rustytsc /v:host` all add to it. A computer from a link, or from a file rustytsc didn't save, is added once it is connected.
 - **"User name":** until you type in it, it shows the user you last used on that computer.
 - **"Connect"**, or Enter in either field, connects. With no computer, the dialog says "Enter the name of the remote computer."
 - **"Show Options"** opens every setting ("Hide Options" closes them).

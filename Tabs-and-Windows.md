@@ -20,7 +20,7 @@ A session can move between a tab and a window at any time, without reconnecting.
 - A tab connects in a window's mode, whatever the connection's screen settings. Resizing the manager resizes the remote desktop.
 - The tab's title is the connection's name. With several remote monitors, it says which one it shows: "Name (monitor 2 of 3)".
 - Choosing a tab selects its connection in the tree. Selecting a connection without a tab shows its details instead; the tabs keep running.
-- The keyboard, mouse, wheel, the remote cursor and the clipboard work as in a window. The clipboard carries text, HTML, pictures and files both ways.
+- The keyboard, mouse, wheel, the remote cursor and the clipboard work as in a window. The clipboard carries text, HTML, pictures and files both ways. A session in a tab behind another one is offered what you copy here once you show it.
 - **The buttons at the end of the tab bar** act on the tab shown:
   - **"Move to its own window"**: the session goes on in a window the tab's size;
   - **"How the remote desktop fits the tab"**: "Resize the Remote Desktop" (the default), "Smart Sizing", or "Smart Sizing, Keep Aspect Ratio". See [[Display and Full Screen|Display-and-Full-Screen]];

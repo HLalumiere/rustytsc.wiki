@@ -35,11 +35,15 @@ rustytsc desk.vnc              # a VNC viewer's file, or a Remmina profile
 - **Quality:** with "Picture quality" on "Automatic" (the default), every picture is exact while it arrives in time. On a slow connection the photo-like parts come as JPEG, of a lower quality the slower it is, and better again when there is time for it. Text stays sharp where the server keeps it so (TigerVNC does). "Exact" and a JPEG quality of your own stay as chosen.
 - **A still picture is exact:** what came as JPEG is asked for again once nothing has moved for half a second, and shown as the server has it: no blocks or smeared letters stay on a picture you are reading. It comes a part at a time, each as much as the connection carries in a fifth of a second, so a key or a click doesn't wait behind it; when something moves again, the rest waits. "Make a still picture exact" (Experience, with the advanced settings shown) turns it off, which saves data on a metered connection. A picture sent as H.264 is left as it came.
 - **A connection that drops:** when nothing comes from the server for three seconds, it is asked for a sign of life (where it can give one: TigerVNC can); after six more of nothing the connection is taken as dead. With "Reconnect if the connection is dropped" on (the default), the session then connects again by itself: at once, then every three seconds, up to "Reconnect attempts" times (20). A notice over the desktop shows each attempt, and closing the window stops it. It signs in again without asking: a session keeps no password itself, the desktop keyring holds it for as long as the session runs (see [[Connection and Security|Connection-and-Security]]). The desktop is the one you left. What you type while it is away is not sent later. A session the server itself ends (you logged out there, the server was stopped, another viewer took your place) is not brought back.
+  - A server that takes the connection and says nothing is given up after 30 seconds; one that stops during the sign-in, after 3 minutes (time for someone there to accept you).
+  - Reconnection attempts are counted anew only once the session is back with a picture and has lasted three seconds.
 - **Measured beside other viewers:** less processor time than TigerVNC's viewer, remote-viewer and Remmina for a film and for scrolling text, and a picture that keeps moving on a slow link. The figures and how they were taken are on [[Graphics and Performance|Graphics-and-Performance]].
 - **Statistics** (☰ › Statistics): what the picture comes as (with the JPEG quality asked for), how much, the link's speed as the updates showed it, and the round trip to the server where it can be measured (TigerVNC).
 - **Keyboard:** each key arrives as what it types in your layout, dead keys and AltGr included.
 - **Mouse:** the three buttons and the wheel, both ways. The "back" and "forward" buttons work where the server takes them (TigerVNC from 1.15 on; older ones take seven buttons, and neither arrives). A virtual machine whose mouse is not a tablet (QEMU, Proxmox) is told how far the pointer moved, not where it is: its pointer follows yours only roughly, until you lock yours to it with Ctrl+Alt+M (again to release it; in a session's own window, not in the app's tabs and windows yet). The session's log says when the remote computer has such a mouse.
-- **Clipboard:** text, both ways.
+- **Clipboard:** text, both ways. Where the server has the Extended Clipboard and takes them, pictures and formatted text (HTML, RTF) too; TigerVNC's server takes text only. Pictures have been checked against our own test server, not a real one yet.
+  - Copied text over 1 MB isn't sent to a server without the Extended Clipboard; the session's output says so.
+  - A paste the server doesn't answer is given up after a minute, or when the server's clipboard changes.
 - **Sound** from a server that sends it, which is a virtual machine's display: QEMU's, and so Proxmox's. It plays here as RDP's sound does, with the same "Audio" line in the statistics, when "Remote audio playback" is "Play on this computer" (the default). The virtual machine needs a sound card, and its display an audio backend (QEMU's `-audiodev`, named by `audiodev=` in `-vnc`). Other VNC servers have no sound to send. This is written to QEMU's source and checked against our own test server; it hasn't been tried against a QEMU yet.
 - **Passwords:** the app asks for the server's password (and a user name, where the server has accounts). It is kept in the keyring if you say so, for the server and its port, or with the connection in the manager. `rustytsc-session /v:vnc://host --forget` removes the keyring's.
 
@@ -57,6 +61,8 @@ rustytsc takes the strongest way to sign in that the server offers:
 | VNC authentication, or Apple's sign-in | Not encrypted | A warning above the password, and "Not encrypted" where the window's title starts; a tab has a warning sign instead |
 
 - **"Encryption"** (Security page) says what you accept: "Use it when the server has it" (the default), "Require it", or "Require it, with a server that shows who it is". With the last two, a server that can't do it isn't connected to.
+- **Saved passwords:** A password saved in the keyring or in your connections directory goes to a VNC server that isn't encrypted, or doesn't show who it is, only once you accept that for this server. Choose "Don't ask me again for connections to this computer" to be asked only once, unless the server later offers less protection. Having the password remembered doesn't accept this: the next connection asks before it sends it. Passwords saved before 1.5.0 are asked about once.
+- **A server that changes:** one known by its certificate or key that later shows the other kind, or neither, is asked about, with a warning. With `--cert-fingerprint` it is refused.
 - A server that asks for no sign-in at all is refused, unless "Connect to a server that asks for no sign-in" is on. A file from someone else can't turn it on.
 - `--cert-fingerprint=sha256:...` names the certificate or key to accept, and then nobody is asked.
 - [[Connection and Security|Connection-and-Security]] says how certificates are remembered.
@@ -106,5 +112,5 @@ The settings VNC shares with RDP (the window's size, full screen, the monitors, 
 
 ## Not there yet
 
-- Files, pictures and formatted text in the clipboard.
+- Files in the clipboard.
 - SPICE connections.

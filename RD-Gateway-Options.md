@@ -9,9 +9,9 @@ Most settings on this page do nothing, and are greyed out, while "Use an RD Gate
 **Use an RD Gateway server** chooses whether the connection goes through a gateway:
 - "Don't use an RD Gateway server", the default, connects straight to the computer.
 - "Always use this RD Gateway server" always goes through the gateway below. This is what you usually need from outside a company network.
-- "Use it if a direct connection fails" tries to connect directly first, then through the gateway.
+- "Use it if a direct connection fails" tries to connect directly first, then through the gateway. Choose it to reach computers on your own network without the gateway.
 - "Detect the settings automatically" uses the gateway that your company's settings name.
-- "Use it, but bypass it for local addresses" uses the gateway, except for computers on your own network.
+- "Don't use an RD Gateway server (bypass for local addresses)" never uses a gateway either; some files name it so.
 
 **Server name** is the name of the gateway that your company gives you, such as `gateway.example.com`. All the connection's traffic passes through it. The `/g` switch sets it for one connection.
 
@@ -51,7 +51,7 @@ All of these are *(advanced)*, and on by default. They say which ways rustytsc m
 
 **RPC transport (older gateways)** reaches very old gateways, from the Windows Server 2008 era, in their own way. Newer gateways don't need it.
 
-**UDP transport** uses a faster UDP path through the gateway when the gateway offers one. Off, everything goes over the regular connection.
+**UDP transport** uses a faster UDP path through the gateway when the gateway offers one. Off, the default, everything goes over the regular connection. It is new in 1.5.0 and hasn't been tried with a real gateway yet.
 
 ## Kept from mstsc, no effect here
 
@@ -74,7 +74,7 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 | HTTP transport *(advanced)* | `rustytsc gateway http:i:1` |  | On | RDP |
 | WebSocket over HTTP *(advanced)* | `rustytsc gateway websocket:i:1` |  | On | RDP |
 | RPC transport (older gateways) *(advanced)* | `rustytsc gateway rpc:i:1` |  | On | RDP |
-| UDP transport *(advanced)* | `rustytsc gateway udp:i:1` |  | On | RDP |
+| UDP transport *(advanced)* | `rustytsc gateway udp:i:1` |  | Off | RDP |
 | Brokering type *(advanced)* | `gatewaybrokeringtype:i:1` |  | Off | RDP |
 <!-- /generated -->
 

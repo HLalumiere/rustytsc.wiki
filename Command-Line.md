@@ -35,14 +35,14 @@ Anything else is the connection file, including an absolute path such as `/home/
 | Switch | What it does |
 |---|---|
 | `/v:host[:port]` | The remote computer, instead of (or overriding) the file's address. `/v:vnc://host[:port]` connects to a VNC server ([[VNC Connections|VNC-Connections]]) |
-| `/g:gateway` | Connect through this RD Gateway (not tested yet) |
+| `/g:gateway[:port]` | Connect through this RD Gateway, at this port if it isn't 443 (not tested yet) |
 | `/f` | Start fullscreen |
 | `/w:width /h:height` | Window and desktop size, both together, 200 to 8192 |
 | `/multimon` | Multi-monitor fullscreen: one remote monitor per local one (or `selectedmonitors` from the file) |
 | `/span` | One remote desktop stretched over all the monitors |
 | `/l` | List the local monitors with the IDs `selectedmonitors` uses, then exit |
 | `/admin` | Connect to the console (admin) session |
-| `/public` | Don't save trust or credentials, and don't use saved credentials (a public computer) |
+| `/public` | Don't save trust or credentials, and don't use saved credentials (a public computer); `public mode:i:1` in a file does the same |
 | `/prompt` | Ask for credentials even when the file names a user or they are saved |
 | `/restrictedAdmin` | Restricted Admin mode (your credentials aren't sent to the server) |
 | `/remoteGuard` | Remote Credential Guard |
@@ -56,7 +56,7 @@ mstsc's `/shadow`, `/control` and `/noConsentPrompt` aren't available. mstsc fir
 | `--trust-file` | Apply the file as written, redirections included (only for files you made) |
 | `--allow=clipboard,drives,...` | Keep these redirections from an untrusted file: `clipboard`, `printers`, `drives`, `smartcards`, `webauthn`, `ports`, `pos`, `pnp`, `usb`, `cameras`, `microphone`, `location` |
 | `--connect-untrusted` | Connect an untrusted file without asking first (scripts, the live test runner); its redirections stay off unless `--allow`ed |
-| `--set=KEY:TYPE:VALUE` | Override one setting of the file, written as an `.rdp` line, for example `--set "audiomode:i:2"` or `--set "autoreconnection enabled:i:0"`. Repeatable. Works without a file too, and isn't restricted (you typed it) |
+| `--set=KEY:TYPE:VALUE` | Override one setting of the file, written as an `.rdp` line, for example `--set "audiomode:i:2"` or `--set "autoreconnection enabled:i:0"`. Repeatable. Works without a file too, and isn't restricted (you typed it). rustytsc's own settings for a session (`rustytsc …`) too |
 | `--location=LAT,LON[,ALT]` | Share this position with the remote (location redirection on): degrees, and metres above sea level, for example `--location=48.8584,2.2945,35`. A position from the system (GeoClue) isn't read yet |
 | `--check` | Print what the file and switches would do (computer, gateway, publisher, what the file asks for and what is allowed; for a VNC connection, its own settings too), then exit without connecting |
 
@@ -65,7 +65,7 @@ mstsc's `/shadow`, `/control` and `/noConsentPrompt` aren't available. mstsc fir
 |---|---|
 | `--user=NAME` | The account, instead of the file's. `DOMAIN\NAME` and `NAME@DOMAIN` work too |
 | `--domain=DOMAIN` | The account's domain |
-| `--forget` | Remove the credentials saved in the keyring for the computer (and its gateway, if any), then exit |
+| `--forget` | Remove the credentials saved in the keyring for the computer (and its gateway, if any), then exit. The computer is the one `--set` names, if it does |
 | `--cert-fingerprint=sha256:HEX` | Accept this server certificate without asking. Repeatable. With it, a certificate that would otherwise need a question is refused instead (certificates your system already trusts still pass). Colons in the hex are optional |
 
 ## Connection, sound and picture
