@@ -51,7 +51,7 @@ All of these are *(advanced)*, and on by default. They say which ways rustytsc m
 
 **RPC transport (older gateways)** reaches very old gateways, from the Windows Server 2008 era, in their own way. Newer gateways don't need it.
 
-**UDP transport** uses a faster UDP path through the gateway when the gateway offers one. Off, the default, everything goes over the regular connection. It is new in 1.5.0 and hasn't been tried with a real gateway yet.
+**UDP transport** uses a faster UDP path through the gateway when the gateway offers one. Off, the default, everything goes over the regular connection. It is new in 1.5 and hasn't been tried with a real gateway yet.
 
 ## Kept from mstsc, no effect here
 

@@ -7,7 +7,7 @@ sudo apt install ./rustytsc_VERSION_amd64.deb          # Ubuntu 24.04
 sudo dnf install ./rustytsc-VERSION-1.fc45.x86_64.rpm  # Fedora 45
 ```
 
-From 1.5.0 on, each release has a SHA256SUMS file. To check what you downloaded, in its folder: `sha256sum --ignore-missing -c SHA256SUMS`.
+From 1.5.1 on, each release has a SHA256SUMS file. To check what you downloaded, in its folder: `sha256sum --ignore-missing -c SHA256SUMS`.
 
 Then start **rustytsc Remote Desktop** from your desktop's menu, or `rustytsc` in a terminal. The .deb is built for Ubuntu 24.04 and the .rpm for Fedora 45: other releases may lack the library versions they were built against. On Fedora, H.264 needs FFmpeg with its decoder (RPM Fusion's `ffmpeg-libs`); Fedora's own `ffmpeg-free` has none.
 
