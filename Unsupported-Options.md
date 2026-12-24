@@ -6,16 +6,16 @@ Keys of `.rdp` files that rustytsc doesn't act on, and why. A file can still hol
 |---|---|
 | `password` | Never stored in a file (the keyring or the connections directory holds it) |
 | `pcb` | Hyper-V console connections aren't supported |
-| `wvd endpoint pool` | Azure Virtual Desktop isn't supported |
-| `geo` | Azure Virtual Desktop isn't supported |
-| `armpath` | Azure Virtual Desktop isn't supported |
-| `aadtenantid` | Azure Virtual Desktop isn't supported |
-| `diagnosticserviceurl` | Azure Virtual Desktop isn't supported |
-| `hubdiscoverygeourl` | Azure Virtual Desktop isn't supported |
-| `activityhint` | Azure Virtual Desktop isn't supported |
-| `endpointfedauth` | Azure Virtual Desktop isn't supported |
-| `resourceprovider` | Azure Virtual Desktop isn't supported |
-| `arm` | Azure Virtual Desktop isn't supported |
+| `wvd endpoint pool` | Cloud-brokered desktops aren't supported |
+| `geo` | Cloud-brokered desktops aren't supported |
+| `armpath` | Cloud-brokered desktops aren't supported |
+| `aadtenantid` | Cloud-brokered desktops aren't supported |
+| `diagnosticserviceurl` | Cloud-brokered desktops aren't supported |
+| `hubdiscoverygeourl` | Cloud-brokered desktops aren't supported |
+| `activityhint` | Cloud-brokered desktops aren't supported |
+| `endpointfedauth` | Cloud-brokered desktops aren't supported |
+| `resourceprovider` | Cloud-brokered desktops aren't supported |
+| `arm` | Cloud-brokered desktops aren't supported |
 | `enablesuperpan` | FreeRDP reads it but no client here pans |
 | `superpanaccelerationfactor` | FreeRDP reads it but no client here pans |
 | `workspaceid` | FreeRDP's spelling of workspace id; RD Web feeds aren't supported yet |
@@ -39,7 +39,7 @@ These show in the dialog with "no effect here" and the reason in their tooltip.
 | Workspace reconnect | [Experience](Experience-Options) | `enableworkspacereconnect` | RD Web workspaces aren't supported yet |
 | Settings | [RD Gateway](RD-Gateway-Options) | `gatewayprofileusagemethod` | The settings on this page are always used |
 | Use the redirection server name | [RD Gateway](RD-Gateway-Options) | `use redirection server name` | FreeRDP follows the broker's choice |
-| Brokering type | [RD Gateway](RD-Gateway-Options) | `gatewaybrokeringtype` | Azure Virtual Desktop isn't supported |
+| Brokering type | [RD Gateway](RD-Gateway-Options) | `gatewaybrokeringtype` | Cloud-brokered desktops aren't supported |
 | Expand variables in the arguments on the server | [RemoteApp](RemoteApp-Options) | `remoteapplicationexpandcmdline` | The program gets its arguments as written |
 | Expand variables in the working folder on the server | [RemoteApp](RemoteApp-Options) | `remoteapplicationexpandworkingdir` | The program gets its working folder as written |
 | Inject mouse moves | [RemoteApp](RemoteApp-Options) | `remoteappmousemoveinject` | Not in FreeRDP |

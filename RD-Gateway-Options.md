@@ -55,7 +55,7 @@ All of these are *(advanced)*, and on by default. They say which ways rustytsc m
 
 ## Kept from mstsc, no effect here
 
-**Brokering type** *(advanced)* lets the gateway's broker pick which computer you land on, as Azure Virtual Desktop does. rustytsc doesn't support Azure Virtual Desktop, so the setting does nothing. Leave it as your connection file has it.
+**Brokering type** *(advanced)* lets the gateway's broker pick which computer you land on. rustytsc doesn't support brokered gateways of that kind, so the setting does nothing. Leave it as your connection file has it.
 
 ## Reference
 
