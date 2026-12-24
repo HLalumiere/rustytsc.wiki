@@ -25,7 +25,7 @@ What the figures say:
 Where rustytsc is no better:
 
 - On a quiet desktop every viewer answers a key in 9 to 12 ms and takes 0.2 to 0.3 % of a core.
-- With a JPEG quality of your own on the slow link (not "Automatic"), the quality stays as chosen: the film then shows at 5 frames a second, fewer than TigerVNC's viewer's 7.5.
+- With a JPEG quality of your own (not "Automatic") the slow link decides, not the viewer: the two show the same. TigerVNC's viewer starts at quality 8 and goes to 6 by itself on a link under 16 Mbit/s, which is why its row below shows 7.5 frames a second where rustytsc held to 8 shows 5. At the same quality they are level: 8.0 frames a second for rustytsc and 7.5 for TigerVNC's viewer at 6, 5.2 and 5.0 at 8.
 - With exact pictures on a fast link, 5 to 9 of the film's 600 frames never showed (as with remote-viewer, which gets the same pictures); with JPEG none is missed.
 
 #### A film over the whole desktop (1280×720, 30 frames a second)
