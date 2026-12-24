@@ -68,6 +68,8 @@ Every setting on this page, with its line in an `.rdp` file, the switch that set
 | Use all my monitors for the remote session | `use multimon:i:1` | `/multimon` | Off | RDP, VNC |
 | Monitors to use | `selectedmonitors:s:TEXT` |  | All monitors | RDP, VNC |
 | Span the monitors *(advanced)* | `span monitors:i:1` | `/span` | Off | RDP, VNC |
+| Ports of the computer's other screens *(advanced)* | `vnc heads:s:TEXT` |  | Empty | VNC |
+| A pointer device for each screen *(advanced)* | `vnc heads tablets:i:1` |  | Off | VNC |
 | Resize the remote desktop with the window | `dynamic resolution:i:1` |  | On | RDP, VNC |
 | Scale the remote desktop to the window | `smart sizing:i:1` |  | Off | RDP, VNC |
 | Scale *(advanced)* | `desktopscalefactor:i:N` |  | 0 % | RDP |
