@@ -61,6 +61,7 @@ bash scripts/vnc-smoke.sh               # the real session against Xvnc, on a he
 bash scripts/rfb-servers.sh             # the crate against TigerVNC's Xvnc and x11vnc on this machine (a server that isn't installed is skipped)
 bash scripts/rfb-record.sh              # record the replayed sessions anew from those servers
 bash scripts/qemu-heads.sh              # a QEMU machine's two screens as one session, against a real QEMU (--fetch unpacks one under ~/.cache, with no root; not in CI)
+bash scripts/compare-vnc.sh             # rustytsc measured beside TigerVNC's viewer, remote-viewer and Remmina (--fetch unpacks them, with no root; a release build first; 14 minutes; not in CI)
 bash scripts/rfb-fuzz.sh tight 600      # cargo fuzz, one target for ten minutes (no names: every target, a minute each)
 ```
 
